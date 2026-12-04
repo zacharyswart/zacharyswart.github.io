@@ -26,6 +26,8 @@
     html { scroll-behavior: smooth; scroll-padding-top: 4rem;}
     :root {--gutter: clamp(22px, 6vw, 40px);}
     .gutter {padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right));}
+    #main {background: #f4faf8;}
+    #main > section:not(#home):not(#about) {border-top: 1px solid #dcebe6;}
     .project-filter {transition: all 0.2s ease;}
     .project-filter.active {background: #111; color: white;}
 
@@ -65,10 +67,10 @@
       <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
         <a class="hover:opacity-80" href="#home">Home</a>
         <a class="hover:opacity-80" href="#about">About</a>
+        <a class="hover:opacity-80" href="#experience">Experience</a>
         <a class="hover:opacity-80" href="#education">Education</a>
         <a class="hover:opacity-80" href="#skills">Skills</a>
         <a class="hover:opacity-80" href="#projects">Projects</a>
-        <a class="hover:opacity-80" href="#experience">Experience</a>
         <a class="hover:opacity-80" href="#mission">Mission</a>
         <a class="hover:opacity-80" href="#contact">Contact</a>
       </nav>
@@ -82,10 +84,10 @@
       <div class="mx-auto max-w-6xl gutter py-3 grid grid-cols-2 gap-3 text-sm">
         <a class="rounded-lg border px-3 py-2" href="#home">Home</a>
         <a class="rounded-lg border px-3 py-2" href="#about">About</a>
+        <a class="rounded-lg border px-3 py-2" href="#experience">Experience</a>
         <a class="rounded-lg border px-3 py-2" href="#education">Education</a>
         <a class="rounded-lg border px-3 py-2" href="#skills">Skills</a>
         <a class="rounded-lg border px-3 py-2" href="#projects">Projects</a>
-        <a class="rounded-lg border px-3 py-2" href="#experience">Experience</a>
         <a class="rounded-lg border px-3 py-2" href="#mission">Mission</a>
         <a class="rounded-lg border px-3 py-2 col-span-2" href="#contact">Contact</a>
       </div>
@@ -103,7 +105,7 @@
         <div class="w-full md:w-3/5">
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Hi, I’m Zachary!</h1>
             <p class="mt-4 text-lg leading-relaxed text-white/80">
-            I believe good people guided by true principles can change the world. My goal is to live with purpose. To grow, serve, and inspire others to do the same. Every project, challenge, and conversation is a chance to build trust, create value, and make life a little better for someone else.
+            Welcome to my website! I’m Zachary, a business analytics student who enjoys using data and technology to make work easier for people. Here you can explore my experience, projects, and the things that matter to me.
             </p>
 
             <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -111,12 +113,6 @@
             <a href="/assets/Zachary_Swart_Resume.pdf" download class="rounded-xl border border-white/30 px-4 py-2 font-medium shadow-sm hover:bg-white/10">Download Resume</a>
             </div>
 
-            <div class="mt-6 flex items-center gap-2 text-sm" aria-label="Skills">
-            <span class="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3 py-1 text-sm text-white/90">Excel</span>
-            <span class="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3 py-1 text-sm text-white/90">Power BI</span>
-            <span class="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3 py-1 text-sm text-white/90">SQL</span>
-            <span class="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3 py-1 text-sm text-white/90">Python</span>
-            </div>
         </div>
 
         <div class="w-full md:w-2/5">
@@ -131,8 +127,7 @@
     <!-- ABOUT -->
     <section id="about" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <div class="text-sm font-medium tracking-widest uppercase opacity-70">About Me</div>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">My Story</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">My Family</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div class="max-w-none space-y-4">
@@ -152,11 +147,196 @@
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
+    <section id="experience" class="mx-auto max-w-6xl gutter py-16">
+      <div class="mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold">Work History</h2>
+        <div aria-label="Tag color key" class="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+          <span class="rounded-full bg-teal-100 px-2.5 py-1 text-teal-900">Software</span>
+          <span class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">Languages</span>
+          <span class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Skills</span>
+        </div>
+      </div>
+        <div class="space-y-4">
+
+          <div class="rounded-2xl border bg-white p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 min-w-0">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="text-lg font-semibold">Data Science Intern</h3>
+                <p class="mt-1 text-sm text-gray-600">The Church of Jesus Christ of Latter-day Saints</p>
+              </div>
+              <div class="shrink-0 text-right text-xs font-medium text-gray-500">
+                <p class="leading-7">Jan 2026 – Jan 2027</p>
+                <p class="mt-1">1 Year</p>
+              </div>
+            </div>
+            <ul class="mt-2 text-sm text-gray-700 list-disc pl-5 space-y-1">
+              <li>I built and maintained Power BI reports for internal teams and external providers, helping them make decisions across a multi-billion-dollar portfolio. My supervisor appreciated my whiteboard sketches.</li>
+              <li>I helped my team bring our Power BI Project (PBIP) work into GitHub and adopt GitHub Copilot. Version control made it easier to work together, and Copilot helped us explore and refine changes.</li>
+              <li>I built a ticketing system with Power Automate and SharePoint Lists to make team requests easier to track. I also set up emails that turned Power BI query results into Excel files and sent them automatically.</li>
+              <li>We had separate reports for Area, Regional, and FM Group views. I brought those perspectives together with Power BI parameters, so people could switch views in one report.</li>
+              <li>Databricks was completely new to me. I taught myself the basics and used SQL to create and update tables for our semantic model.</li>
+            </ul>
+            <ul aria-label="Data Science Intern tools and skills" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">Databricks</li>
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">Fabric</li>
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">GitHub</li>
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">GitHub Copilot</li>
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">ChatGPT</li>
+              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">Git</li>
+              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">Power Query (M)</li>
+              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">SQL</li>
+              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">Python</li>
+              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Report Design</li>
+              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Automation</li>
+              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Collaboration</li>
+            </ul>
+            </div>
+            <aside aria-label="Data Science Intern recommendation placeholder" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="/images/recommendations/erick-hanks.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-600">Erick Hanks</p>
+              </div>
+              <p class="mt-3 text-sm text-gray-500">Recommendation coming soon.</p>
+            </aside>
+          </div>
+
+          <div class="rounded-2xl border bg-white p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 min-w-0">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="text-lg font-semibold">SQL Teaching Assistant</h3>
+                <p class="mt-1 text-sm text-gray-600">BYU-Idaho</p>
+              </div>
+              <div class="shrink-0 text-right text-xs font-medium text-gray-500">
+                <p class="leading-7">Apr 2025 – Dec 2025</p>
+                <p class="mt-1">9 Months</p>
+              </div>
+            </div>
+            <ul class="mt-2 text-sm text-gray-700 list-disc pl-5 space-y-1">
+              <li>I spent time one-on-one with more than 30 students, helping them work through SQL topics like joins, CTEs, window functions, and subqueries.</li>
+              <li>I also rewrote four exams and 14 assignments so students could follow the instructions more easily and grading would be more consistent.</li>
+            </ul>
+            <ul aria-label="SQL Teaching Assistant tools and skills" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">MySQL</li>
+              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">SQL</li>
+              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Teaching</li>
+              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">One-on-One Tutoring</li>
+              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Assessment Editing</li>
+            </ul>
+            </div>
+            <aside aria-label="SQL Teaching Assistant recommendation placeholder" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="/images/recommendations/eric-baron.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-600">Eric Baron</p>
+              </div>
+              <p class="mt-3 text-sm text-gray-500">Recommendation coming soon.</p>
+            </aside>
+          </div>
+
+          <div class="rounded-2xl border bg-white p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 min-w-0">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="text-lg font-semibold">Success Mentor & Survey Researcher</h3>
+                <p class="mt-1 text-sm text-gray-600">BYU-Idaho Career Center</p>
+              </div>
+              <div class="shrink-0 text-right text-xs font-medium text-gray-500">
+                <p class="leading-7">Jan 2025 – Dec 2025</p>
+                <p class="mt-1">1 Year</p>
+              </div>
+            </div>
+            <ul class="mt-2 text-sm text-gray-700 list-disc pl-5 space-y-1">
+              <li>In more than 375 appointments, I helped students work through resumes, interview practice, and job searches. Those appointments received a 98% satisfaction rating.</li>
+              <li>I built a VBA tool that saved the team 45 minutes of manual review per report.</li>
+              <li>I turned Qualtrics survey responses into three Power BI dashboards to help the Career Center track student confidence and appointment outcomes.</li>
+            </ul>
+            <ul aria-label="Career Center tools and skills" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
+              <li class="rounded-full bg-teal-100 px-2.5 py-1">Qualtrics</li>
+              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">VBA</li>
+              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Mentoring</li>
+              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Survey Analysis</li>
+              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Automation</li>
+            </ul>
+            </div>
+            <aside aria-label="Career Center recommendation" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="/images/recommendations/sheila-wener.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-600">Sheila Wener</p>
+              </div>
+              <blockquote class="mt-3 text-sm text-gray-700">“When I hired Zach, I heard from multiple faculty at BYUI that they loved him and they were so glad I hired him. It is evident now why I kept hearing this from so many people, Zach has been a wonderful addition to the team. He brings a great energy and his positive, happy vibe is contagious. He is curious and he sees connections to the work done here and the technologies and skills he learns in the classroom and through his own study and applies them. He has a great work ethic and has been a strong example to his team. I am so lucky Zach found his way to my team and he will be a great asset to any organization when he graduates from BYUI.”</blockquote>
+            </aside>
+          </div>
+
+          <div class="rounded-2xl border bg-white p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 min-w-0">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <h3 class="text-lg font-semibold">Fabricator</h3>
+                  <p class="mt-1 text-sm text-gray-600">Specialized Dairy Service</p>
+                </div>
+                <p class="shrink-0 text-right text-xs font-medium leading-7 text-gray-500">2 Years</p>
+              </div>
+              <p class="mt-2 text-sm text-gray-700">I designed and built automation components for dairy equipment, and I still help with occasional projects.</p>
+              <ul aria-label="Specialized Dairy Service tools and skills" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-gray-700">
+                <li class="rounded-full bg-gray-100 px-2.5 py-1">Fabrication</li>
+                <li class="rounded-full bg-gray-100 px-2.5 py-1">Component Design</li>
+              </ul>
+            </div>
+            <aside aria-label="Specialized Dairy Service recommendation placeholder" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="/images/recommendations/jason-swart.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-600">Jason Swart</p>
+              </div>
+              <p class="mt-3 text-sm text-gray-500">Recommendation coming soon.</p>
+            </aside>
+          </div>
+        </div>
+
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="mx-auto max-w-6xl gutter py-16">
+      <div class="mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold">Resume</h2>
+      </div>
+        <div class="max-w-xl">
+          <div class="rounded-2xl border p-4 shadow-sm bg-white">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-semibold">Resume Preview</h3>
+              <div class="flex flex-wrap items-center gap-2" aria-label="Download resume">
+                <a href="/assets/Zachary_Swart_Resume.pdf" download
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-red-600 text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1 text-sm font-medium transition">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4"><path d="M10 2v8m0 0l3-3m-3 3L7 7M4 14h12v2H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="sr-only">Download resume </span>PDF
+                </a>
+                <a href="/assets/Zachary_Swart_Resume.docx" download
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-blue-600 text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1 text-sm font-medium transition">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4"><path d="M10 2v8m0 0l3-3m-3 3L7 7M4 14h12v2H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="sr-only">Download resume </span>DOCX
+                </a>
+              </div>
+            </div>
+            <div class="overflow-hidden rounded-xl border shadow-sm">
+              <img data-viewable src="/images/resume/preview.jpg" alt="Resume preview" class="cursor-zoom-in" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+    </section>
+
     <!-- EDUCATION -->
     <section id="education" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <div class="text-sm font-medium tracking-widest uppercase opacity-70">Education</div>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Brigham Young University–Idaho</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">College Experience</h2>
       </div>
 
       <!-- Main Layout -->
@@ -176,7 +356,7 @@
 
         <!-- Text Content -->
         <div class="space-y-4">
-          <h3 class="text-2xl font-semibold">Major in Business Analytics</h3>
+          <h3 class="text-2xl font-semibold">Business Analytics at Brigham Young University–Idaho</h3>
 
           <p class="opacity-90 leading-relaxed">
             My first semester at BYU-Idaho helped me discover how much I enjoy business, and
@@ -255,8 +435,7 @@
     <!-- SKILLS & TOOLS -->
     <section id="skills" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <div class="text-sm font-medium tracking-widest uppercase opacity-70">Skills & Tools</div>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">What I Work With</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">What I Work With</h2>
         <p class="mt-2 max-w-2xl text-gray-600">
           A snapshot of the languages, software, and AI tools I use to build, analyze, and automate.
         </p>
@@ -349,8 +528,7 @@
     <!-- PROJECTS -->
     <section id="projects" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <div class="text-sm font-medium tracking-widest uppercase opacity-70">Projects</div>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Analyst Work</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">Projects</h2>
         <p class="mt-2 max-w-2xl text-gray-600">
           A collection of my projects showcasing my skills in automation, reporting,
           analytics, and programming.
@@ -370,7 +548,7 @@
       </div>
 
       <!-- EXCEL PROJECT #1 -->
-      <article data-category="excel" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white/60 backdrop-blur supports-[backdrop-filter]:bg-white/50 mb-10">
+      <article data-category="excel" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white mb-10">
 
         <div class="flex items-baseline justify-between">
           <h3 class="text-lg sm:text-xl font-semibold">Excel — Investment Tracker Dashboard</h3>
@@ -418,7 +596,7 @@
       </article>
 
       <!-- EXCEL PROJECT #2 -->
-      <article data-category="excel" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white/60 backdrop-blur supports-[backdrop-filter]:bg-white/50 mb-10">
+      <article data-category="excel" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white mb-10">
 
         <div class="flex items-baseline justify-between">
           <h3 class="text-lg sm:text-xl font-semibold">Excel — Theater Survey Analysis</h3>
@@ -485,7 +663,7 @@
       </article>
 
       <!-- POWER BI PROJECT #1-->
-      <article data-category="powerbi" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white/60 backdrop-blur supports-[backdrop-filter]:bg-white/50 mb-10">
+      <article data-category="powerbi" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white mb-10">
 
         <div class="flex items-baseline justify-between">
           <h3 class="text-lg sm:text-xl font-semibold">Power BI — Adventure Works Merger Analysis</h3>
@@ -528,7 +706,7 @@
       </article>
 
       <!-- POWER BI PROJECT #2-->
-      <article data-category="powerbi" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white/60 backdrop-blur supports-[backdrop-filter]:bg-white/50 mb-10">
+      <article data-category="powerbi" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white mb-10">
 
         <div class="flex items-baseline justify-between">
           <h3 class="text-lg sm:text-xl font-semibold">Power BI — Survey Research</h3>
@@ -572,98 +750,10 @@
 
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="mx-auto max-w-6xl gutter py-16">
-      <div class="mb-8">
-        <div class="text-sm font-medium tracking-widest uppercase opacity-70">Experience</div>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Work History</h2>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-        <div class="space-y-4">
-
-          <div class="rounded-2xl border p-5 shadow-sm">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-semibold">Data Science Intern — The Church of Jesus Christ of Latter-day Saints</h3>
-              <span class="shrink-0 text-xs font-medium text-gray-500 whitespace-nowrap">Jan 2026 – Present</span>
-            </div>
-            <ul class="mt-2 text-sm text-gray-700 list-disc pl-5 space-y-1">
-              <li>Built Power BI reports using Power Query and DAX to support decisions about property assets, financing, and allocation.</li>
-              <li>Introduced GitHub and GitHub Copilot into the team's Power BI workflow, using version control and AI to work more effectively with Power BI projects (PBIP).</li>
-              <li>Created Power Automate solutions for team request tracking with SharePoint Lists, automated emails, and data transformations.</li>
-              <li>Resolved data flow errors and partnered with an external API provider to address a data reliability issue in a pilot program.</li>
-            </ul>
-          </div>
-
-          <div class="rounded-2xl border p-5 shadow-sm">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-semibold">SQL Teaching Assistant — BYU-Idaho</h3>
-              <span class="shrink-0 text-xs font-medium text-gray-500 whitespace-nowrap">Apr 2025 – Dec 2025</span>
-            </div>
-            <ul class="mt-2 text-sm text-gray-700 list-disc pl-5 space-y-1">
-              <li>Tutored 30+ students one-on-one on SQL fundamentals — joins, CTEs, window functions, and subqueries.</li>
-              <li>Rewrote 4 exams and 14 assignments for clarity and more consistent grading.</li>
-            </ul>
-          </div>
-
-          <div class="rounded-2xl border p-5 shadow-sm">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-lg font-semibold">Success Mentor & Survey Researcher — Career Center</h3>
-              <span class="shrink-0 text-xs font-medium text-gray-500 whitespace-nowrap">Jan 2025 – Dec 2025</span>
-            </div>
-            <ul class="mt-2 text-sm text-gray-700 list-disc pl-5 space-y-1">
-              <li>Advised students on resumes, interviews, and job search strategy across 375+ appointments, holding a 98% satisfaction rating.</li>
-              <li>Built a VBA tool that cut manual review time by 45 minutes per report.</li>
-              <li>Designed 3 Power BI dashboards from Qualtrics survey data to track student confidence and appointment outcomes.</li>
-            </ul>
-          </div>
-
-          <div class="rounded-2xl border p-5 shadow-sm">
-            <h3 class="text-lg font-semibold">Intern — Polaris</h3>
-            <p class="opacity-80 text-sm mt-1">Applied Lean Six Sigma principles to a manufacturing process improvement project.</p>
-          </div>
-
-          <div class="rounded-2xl border p-5 shadow-sm">
-            <h3 class="text-lg font-semibold">Installer — AirStream Mechanical, Inc.</h3>
-            <p class="opacity-80 text-sm mt-1">Installed HVAC systems on residential and commercial jobs across Southern California.</p>
-          </div>
-
-          <div class="rounded-2xl border p-5 shadow-sm">
-            <h3 class="text-lg font-semibold">Fabricator — Specialized Dairy Service</h3>
-            <p class="opacity-80 text-sm mt-1">Built and designed automation components for dairy manufacturing equipment.</p>
-          </div>
-
-        </div>
-
-        <div class="space-y-4">
-          <div class="rounded-2xl border p-4 shadow-sm bg-white/60 backdrop-blur supports-[backdrop-filter]:bg-white/50">
-            <div class="mb-3 flex items-center justify-between">
-              <h4 class="font-semibold">Resume</h4>
-              <div class="flex items-center gap-2">
-                <a href="/assets/Zachary_Swart_Resume.pdf" download
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-red-600 text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1 text-sm font-medium transition">
-                  <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4"><path d="M10 2v8m0 0l3-3m-3 3L7 7M4 14h12v2H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  PDF
-                </a>
-                <a href="/assets/Zachary_Swart_Resume.docx" download
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-blue-600 text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1 text-sm font-medium transition">
-                  <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4"><path d="M10 2v8m0 0l3-3m-3 3L7 7M4 14h12v2H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  DOCX
-                </a>
-              </div>
-            </div>
-            <div class="overflow-hidden rounded-xl border shadow-sm">
-              <img data-viewable src="/images/resume/preview.jpg" alt="Resume preview" class="cursor-zoom-in" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- MISSION -->
     <section id="mission" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <div class="text-sm font-medium tracking-widest uppercase opacity-70">Mission Experience</div>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Colorado Springs, CO</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">My Mission in Colorado Springs, CO</h2>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <div class="lg:col-span-1">
@@ -726,8 +816,7 @@
     <!-- ZION TRIP -->
     <section id="zion" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <div class="text-sm font-medium tracking-widest uppercase opacity-70">Recent Adventures</div>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Zion National Park</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">Zion National Park</h2>
         <p class="mt-2 max-w-2xl text-gray-600">
           A trip full of views, hiking, and good memories. Here are some of my favorite shots.
         </p>
@@ -832,8 +921,7 @@
     <!-- SALT LAKE CITY -->
     <section id="slc" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <div class="text-sm font-medium tracking-widest uppercase opacity-70">Recent Adventures</div>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Salt Lake City, UT</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">Salt Lake City, UT</h2>
         <p class="mt-2 max-w-2xl text-gray-600">
           Exploring my new home base in the Salt Lake Valley — mountains, city views, and everything in between.
         </p>
@@ -902,10 +990,9 @@
     <!-- CONTACT -->
     <section id="contact" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <div class="text-sm font-medium tracking-widest uppercase opacity-70">Contact</div>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Let’s Connect</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">Let’s Connect</h2>
       </div>
-      <div class="rounded-2xl border p-6 shadow-sm bg-white/60 backdrop-blur supports-[backdrop-filter]:bg-white/50">
+      <div class="rounded-2xl border p-6 shadow-sm bg-white">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           <div class="md:col-span-2">
             <p class="opacity-90">

@@ -30,6 +30,17 @@
     #main > section:not(#home):not(#about) {border-top: 1px solid #dcebe6;}
     .project-filter {transition: all 0.2s ease;}
     .project-filter.active {background: #111; color: white;}
+    #skills {background: #dcefe9;}
+    .software-viewport {overflow-x: auto;}
+    .software-track, .software-list {display: flex; width: max-content;}
+    .software-list {flex: none; gap: 12px; padding-right: 12px;}
+    .software-item {display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 120px; min-height: 100px; padding: 12px; background: white; border: 1px solid #dcebe6; border-radius: 12px; color: #374151; font-size: 12px; font-weight: 500; text-align: center;}
+    .software-item img {width: 40px; height: 40px; object-fit: contain;}
+    .software-viewport.is-animated {overflow: hidden;}
+    .software-viewport.is-animated .software-track {--software-duration: 70s; animation: software-scroll var(--software-duration) linear infinite; animation-delay: calc(-1 * var(--software-duration) * var(--software-start-fraction, 0));}
+    .software-viewport.is-animated:hover .software-track,
+    .software-viewport.is-animated:focus-within .software-track {animation-play-state: paused;}
+    @keyframes software-scroll {to {transform: translateX(-50%);}}
 
     /* Make all viewable images fill their containers and smoothly zoom on hover */
     img[data-viewable] {
@@ -51,6 +62,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
+      .software-viewport.is-animated {overflow-x: auto;}
+      .software-copy {display: none;}
     }
   </style>
 
@@ -67,9 +80,9 @@
       <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
         <a class="hover:opacity-80" href="#home">Home</a>
         <a class="hover:opacity-80" href="#about">About</a>
-        <a class="hover:opacity-80" href="#experience">Experience</a>
         <a class="hover:opacity-80" href="#education">Education</a>
-        <a class="hover:opacity-80" href="#skills">Skills</a>
+        <a class="hover:opacity-80" href="#skills">Software</a>
+        <a class="hover:opacity-80" href="#experience">Experience</a>
         <a class="hover:opacity-80" href="#projects">Projects</a>
         <a class="hover:opacity-80" href="#mission">Mission</a>
         <a class="hover:opacity-80" href="#contact">Contact</a>
@@ -84,9 +97,9 @@
       <div class="mx-auto max-w-6xl gutter py-3 grid grid-cols-2 gap-3 text-sm">
         <a class="rounded-lg border px-3 py-2" href="#home">Home</a>
         <a class="rounded-lg border px-3 py-2" href="#about">About</a>
-        <a class="rounded-lg border px-3 py-2" href="#experience">Experience</a>
         <a class="rounded-lg border px-3 py-2" href="#education">Education</a>
-        <a class="rounded-lg border px-3 py-2" href="#skills">Skills</a>
+        <a class="rounded-lg border px-3 py-2" href="#skills">Software</a>
+        <a class="rounded-lg border px-3 py-2" href="#experience">Experience</a>
         <a class="rounded-lg border px-3 py-2" href="#projects">Projects</a>
         <a class="rounded-lg border px-3 py-2" href="#mission">Mission</a>
         <a class="rounded-lg border px-3 py-2 col-span-2" href="#contact">Contact</a>
@@ -105,12 +118,11 @@
         <div class="w-full md:w-3/5">
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Hi, I’m Zachary!</h1>
             <p class="mt-4 text-lg leading-relaxed text-white/80">
-            Welcome to my website! I’m Zachary, a business analytics student who enjoys using data and technology to make work easier for people. Here you can explore my experience, projects, and the things that matter to me.
+            Welcome to my website! Here you can explore my experience, projects, and things that matter to me.
             </p>
 
             <div class="mt-6 flex flex-wrap items-center gap-3">
-            <a href="#projects" class="rounded-xl border border-white/30 px-4 py-2 font-medium shadow-sm hover:bg-white/10">View Projects</a>
-            <a href="/assets/Zachary_Swart_Resume.pdf" download class="rounded-xl border border-white/30 px-4 py-2 font-medium shadow-sm hover:bg-white/10">Download Resume</a>
+            <a href="/assets/Zachary_Swart_Resume.pdf" download class="rounded-xl border border-white/30 px-4 py-2 font-medium shadow-sm hover:bg-white/10">Download my Resume</a>
             </div>
 
         </div>
@@ -131,15 +143,18 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div class="max-w-none space-y-4">
-          <p>
-            Growing up in California in a loving family taught me about the importance of working hard, serving others, and keeping my word. That’s a big reason I love building tools that make people’s lives easier. Less manual work and more time for what really matters.
-          </p>
-          <p>
-            Any chance I get, I love to spend time going on new adventures and making the most out of my experiences. If there's something new, I love to explore it!
-          </p>
-          <p>
-            That's why technology quickly became a part of my life. It offered so many new paths to discover, and it's led to many fun and exciting projects. I always look forward to the next thing technology can offer.
-          </p>
+          <div>
+            <h3 class="text-lg font-semibold">Growing Up</h3>
+            <p class="mt-2">
+              I grew up in California in a big family that taught me to work hard, play hard, love others, and be honest. My mom is a nurse, and my dad runs Specialized Dairy Service.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold">Time Together</h3>
+            <p class="mt-2">
+              I love going on adventures and vacations with my family. We enjoy riding ATVs, going to the beach, playing pickleball, and watching movies together.
+            </p>
+          </div>
         </div>
         <div class="overflow-hidden rounded-2xl border shadow-sm">
           <img data-viewable src="/images/family/main.jpg" alt="My family in California" class="cursor-zoom-in" loading="lazy" decoding="async" />
@@ -147,15 +162,87 @@
       </div>
     </section>
 
+    <!-- EDUCATION -->
+    <section id="education" class="mx-auto max-w-6xl gutter py-16">
+      <div class="mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold">My College Experience</h2>
+      </div>
+
+      <!-- Main Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+
+        <!-- Text Content -->
+        <div class="max-w-none space-y-4">
+          <div>
+            <h3 class="text-lg font-semibold">Finding My Path</h3>
+            <p class="mt-2">
+              At BYU-Idaho, I fell in love with business principles while continuing to explore my interest in technology. Business analytics brought those two worlds together and gave me a way to use both to make an impact.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold">Bachelor's Degree</h3>
+            <p class="mt-2">Business Analytics — in progress</p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold">Certificates</h3>
+            <ul class="mt-2 list-disc pl-5 space-y-1">
+              <li>Data Science — completed</li>
+              <li>Project Management — in progress</li>
+              <li>Cloud Computing — in progress</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Main Image -->
+        <div class="overflow-hidden rounded-2xl border shadow-sm md:order-first">
+          <img
+            data-viewable
+            src="/images/education/main.jpg"
+            alt="BYU-Idaho Campus"
+            class="cursor-zoom-in object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SOFTWARE -->
+    <section id="skills" aria-label="Software I work with">
+      <div class="mx-auto max-w-6xl gutter py-10">
+        <div id="softwareViewport" class="software-viewport" tabindex="0" aria-label="Software icons. Focus or hover to pause scrolling.">
+          <div class="software-track">
+            <ul class="software-list">
+              <li class="software-item"><img src="/images/logos/databricks.svg" alt="" />Databricks</li>
+              <li class="software-item"><img src="/images/logos/mysql.svg" alt="" />MySQL</li>
+              <li class="software-item"><img src="/images/logos/xcode.svg" alt="" />Xcode</li>
+              <li class="software-item"><img src="/images/logos/vscode.svg" alt="" />VS Code</li>
+              <li class="software-item"><img src="/images/logos/powerautomate.jpg" alt="" />Power Automate</li>
+              <li class="software-item"><img src="/images/logos/fabric.jpg" alt="" />Microsoft Fabric</li>
+              <li class="software-item"><img src="/images/logos/powerbi.svg" alt="" />Power BI</li>
+              <li class="software-item"><img src="/images/logos/excel.jpg" alt="" />Excel</li>
+              <li class="software-item"><img src="/images/logos/word.jpg" alt="" />Word</li>
+              <li class="software-item"><img src="/images/logos/powerpoint.jpg" alt="" />PowerPoint</li>
+              <li class="software-item"><img src="/images/logos/sharepoint.jpg" alt="" />SharePoint</li>
+              <li class="software-item"><img src="/images/logos/teams.jpg" alt="" />Teams</li>
+              <li class="software-item" data-scroll-start><img src="/images/logos/chatgpt.svg" alt="" />ChatGPT</li>
+              <li class="software-item"><img src="/images/logos/claude.svg" alt="" />Claude</li>
+              <li class="software-item"><img src="/images/logos/gemini.svg" alt="" />Gemini</li>
+              <li class="software-item"><img src="/images/logos/copilot.jpg" alt="" />Microsoft Copilot</li>
+              <li class="software-item"><img src="/images/logos/githubcopilot.svg" alt="" />GitHub Copilot</li>
+              <li class="software-item"><img src="/images/logos/github.svg" alt="" />GitHub</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- EXPERIENCE -->
     <section id="experience" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <h2 class="text-3xl sm:text-4xl font-bold">Work History</h2>
-        <div aria-label="Tag color key" class="mt-4 flex flex-wrap gap-2 text-xs font-medium">
-          <span class="rounded-full bg-teal-100 px-2.5 py-1 text-teal-900">Software</span>
-          <span class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">Languages</span>
-          <span class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Skills</span>
-        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold">My Work Experience</h2>
       </div>
         <div class="space-y-4">
 
@@ -178,7 +265,7 @@
               <li>We had separate reports for Area, Regional, and FM Group views. I brought those perspectives together with Power BI parameters, so people could switch views in one report.</li>
               <li>Databricks was completely new to me. I taught myself the basics and used SQL to create and update tables for our semantic model.</li>
             </ul>
-            <ul aria-label="Data Science Intern tools and skills" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+            <ul aria-label="Data Science Intern software" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
               <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
               <li class="rounded-full bg-teal-100 px-2.5 py-1">Databricks</li>
               <li class="rounded-full bg-teal-100 px-2.5 py-1">Fabric</li>
@@ -186,13 +273,6 @@
               <li class="rounded-full bg-teal-100 px-2.5 py-1">GitHub</li>
               <li class="rounded-full bg-teal-100 px-2.5 py-1">GitHub Copilot</li>
               <li class="rounded-full bg-teal-100 px-2.5 py-1">ChatGPT</li>
-              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">Git</li>
-              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">Power Query (M)</li>
-              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">SQL</li>
-              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">Python</li>
-              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Report Design</li>
-              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Automation</li>
-              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Collaboration</li>
             </ul>
             </div>
             <aside aria-label="Data Science Intern recommendation placeholder" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
@@ -221,12 +301,8 @@
               <li>I spent time one-on-one with more than 30 students, helping them work through SQL topics like joins, CTEs, window functions, and subqueries.</li>
               <li>I also rewrote four exams and 14 assignments so students could follow the instructions more easily and grading would be more consistent.</li>
             </ul>
-            <ul aria-label="SQL Teaching Assistant tools and skills" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+            <ul aria-label="SQL Teaching Assistant software" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
               <li class="rounded-full bg-teal-100 px-2.5 py-1">MySQL</li>
-              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">SQL</li>
-              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Teaching</li>
-              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">One-on-One Tutoring</li>
-              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Assessment Editing</li>
             </ul>
             </div>
             <aside aria-label="SQL Teaching Assistant recommendation placeholder" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
@@ -256,14 +332,10 @@
               <li>I built a VBA tool that saved the team 45 minutes of manual review per report.</li>
               <li>I turned Qualtrics survey responses into three Power BI dashboards to help the Career Center track student confidence and appointment outcomes.</li>
             </ul>
-            <ul aria-label="Career Center tools and skills" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+            <ul aria-label="Career Center software" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
               <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
               <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
               <li class="rounded-full bg-teal-100 px-2.5 py-1">Qualtrics</li>
-              <li class="rounded-full bg-blue-100 px-2.5 py-1 text-blue-900">VBA</li>
-              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Mentoring</li>
-              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Survey Analysis</li>
-              <li class="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">Automation</li>
             </ul>
             </div>
             <aside aria-label="Career Center recommendation" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
@@ -286,10 +358,6 @@
                 <p class="shrink-0 text-right text-xs font-medium leading-7 text-gray-500">2 Years</p>
               </div>
               <p class="mt-2 text-sm text-gray-700">I designed and built automation components for dairy equipment, and I still help with occasional projects.</p>
-              <ul aria-label="Specialized Dairy Service tools and skills" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-gray-700">
-                <li class="rounded-full bg-gray-100 px-2.5 py-1">Fabrication</li>
-                <li class="rounded-full bg-gray-100 px-2.5 py-1">Component Design</li>
-              </ul>
             </div>
             <aside aria-label="Specialized Dairy Service recommendation placeholder" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
               <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
@@ -307,7 +375,7 @@
     <!-- RESUME -->
     <section id="resume" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <h2 class="text-3xl sm:text-4xl font-bold">Resume</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">My Resume</h2>
       </div>
         <div class="max-w-xl">
           <div class="rounded-2xl border p-4 shadow-sm bg-white">
@@ -333,202 +401,10 @@
         </div>
     </section>
 
-    <!-- EDUCATION -->
-    <section id="education" class="mx-auto max-w-6xl gutter py-16">
-      <div class="mb-8">
-        <h2 class="text-3xl sm:text-4xl font-bold">College Experience</h2>
-      </div>
-
-      <!-- Main Layout -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-
-        <!-- Main Image -->
-        <div class="overflow-hidden rounded-2xl border shadow-sm">
-          <img 
-            data-viewable 
-            src="/images/education/main.jpg" 
-            alt="BYU-Idaho Campus" 
-            class="cursor-zoom-in object-cover"
-            loading="lazy" 
-            decoding="async" 
-          />
-        </div>
-
-        <!-- Text Content -->
-        <div class="space-y-4">
-          <h3 class="text-2xl font-semibold">Business Analytics at Brigham Young University–Idaho</h3>
-
-          <p class="opacity-90 leading-relaxed">
-            My first semester at BYU-Idaho helped me discover how much I enjoy business, and
-            that interest grew into a passion for data analytics. I love finding meaningful
-            patterns, collaborating with others, and using data to make an impact.
-          </p>
-
-          <!-- Core Skills -->
-          <div>
-            <h4 class="text-lg font-semibold mt-4">Core Skills</h4>
-            <ul class="mt-2 list-disc pl-5 space-y-1 text-gray-700">
-              <li>Advanced Excel modeling & automation</li>
-              <li>SQL querying & database logic (Sakila, World, Real datasets)</li>
-              <li>Power BI dashboard design & business reporting</li>
-              <li>Python scripting for analysis & data processing</li>
-              <li>ETL fundamentals & data cleaning</li>
-              <li>Storytelling with data</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Campus Gallery -->
-      <div class="mt-12">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-
-          <!-- Auditorium -->
-          <div class="space-y-2">
-            <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-              <img 
-                data-viewable 
-                src="/images/education/1.jpg" 
-                alt="BYU-Idaho Auditorium" 
-                class="cursor-zoom-in object-cover transition-transform duration-300 hover:scale-105"
-                loading="lazy" 
-                decoding="async"
-              />
-            </div>
-            <p class="text-sm text-gray-600 text-center">Auditorium</p>
-          </div>
-
-          <!-- MC Courtyard -->
-          <div class="space-y-2">
-            <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-              <img 
-                data-viewable 
-                src="/images/education/2.jpg" 
-                alt="BYU-Idaho MC Courtyard" 
-                class="cursor-zoom-in object-cover transition-transform duration-300 hover:scale-105"
-                loading="lazy" 
-                decoding="async"
-              />
-            </div>
-            <p class="text-sm text-gray-600 text-center">MC Courtyard</p>
-          </div>
-
-          <!-- Temple Sunset View -->
-          <div class="space-y-2">
-            <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-              <img 
-                data-viewable 
-                src="/images/education/3.jpg" 
-                alt="Temple Sunset View" 
-                class="cursor-zoom-in object-cover transition-transform duration-300 hover:scale-105"
-                loading="lazy" 
-                decoding="async"
-              />
-            </div>
-            <p class="text-sm text-gray-600 text-center">Temple Sunset</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS & TOOLS -->
-    <section id="skills" class="mx-auto max-w-6xl gutter py-16">
-      <div class="mb-8">
-        <h2 class="text-3xl sm:text-4xl font-bold">What I Work With</h2>
-        <p class="mt-2 max-w-2xl text-gray-600">
-          A snapshot of the languages, software, and AI tools I use to build, analyze, and automate.
-        </p>
-      </div>
-
-      <!-- Languages & Web -->
-      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Languages & Web</h3>
-      <div class="grid grid-cols-3 sm:grid-cols-5 gap-4 mb-8">
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/python.jpg" alt="Python" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Python</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/sql-blue.jpg" alt="SQL" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">SQL</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/javascript.jpg" alt="JavaScript" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">JavaScript</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/html-5.jpg" alt="HTML5" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">HTML5</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/css.jpg" alt="CSS3" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">CSS3</span>
-        </div>
-      </div>
-
-      <!-- Microsoft Ecosystem -->
-      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Microsoft Ecosystem</h3>
-      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 mb-8">
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/excel.jpg" alt="Excel" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Excel</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/powerbi.jpg" alt="Power BI" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Power BI</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/powerautomate.jpg" alt="Power Automate" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Power Automate</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/fabric.jpg" alt="Microsoft Fabric" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Fabric</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/powerpoint.jpg" alt="PowerPoint" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">PowerPoint</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/word.jpg" alt="Word" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Word</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/sharepoint.jpg" alt="SharePoint" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">SharePoint</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/teams.jpg" alt="Microsoft Teams" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Teams</span>
-        </div>
-      </div>
-
-      <!-- AI Tools -->
-      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">AI Tools</h3>
-      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/chatgpt.jpg" alt="ChatGPT" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">ChatGPT</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/claude.jpg" alt="Claude" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Claude</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/copilot.jpg" alt="Microsoft Copilot" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Copilot</span>
-        </div>
-        <div class="flex flex-col items-center justify-center gap-3 rounded-xl border shadow-sm bg-white p-4 h-24 sm:h-28">
-          <img src="/images/logos/gemini.jpg" alt="Gemini" class="h-8 sm:h-10 w-auto max-w-full object-contain mix-blend-multiply" loading="lazy" decoding="async" />
-          <span class="text-xs text-center text-gray-600 font-medium">Gemini</span>
-        </div>
-      </div>
-    </section>
-
     <!-- PROJECTS -->
     <section id="projects" class="mx-auto max-w-6xl gutter py-16">
       <div class="mb-8">
-        <h2 class="text-3xl sm:text-4xl font-bold">Projects</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold">My Projects</h2>
         <p class="mt-2 max-w-2xl text-gray-600">
           A collection of my projects showcasing my skills in automation, reporting,
           analytics, and programming.
@@ -1032,6 +908,17 @@
     <script>
     // Footer year
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const softwareViewport = document.getElementById('softwareViewport');
+    const softwareTrack = softwareViewport.querySelector('.software-track');
+    const softwareList = softwareTrack.firstElementChild;
+    const softwareStartIndex = [...softwareList.children].findIndex(item => item.hasAttribute('data-scroll-start'));
+    softwareTrack.style.setProperty('--software-start-fraction', softwareStartIndex / softwareList.children.length);
+    const softwareCopy = softwareList.cloneNode(true);
+    softwareCopy.classList.add('software-copy');
+    softwareCopy.setAttribute('aria-hidden', 'true');
+    softwareTrack.appendChild(softwareCopy);
+    softwareViewport.classList.add('is-animated');
 
     // MOBILE NAV (single merged handler + scroll lock + close-on-link)
     const menuToggle = document.getElementById('menuToggle');

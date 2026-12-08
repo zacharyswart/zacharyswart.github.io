@@ -26,11 +26,23 @@
     html { scroll-behavior: smooth; scroll-padding-top: 4rem;}
     :root {--gutter: clamp(22px, 6vw, 40px);}
     .gutter {padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right));}
+    #menuToggle {min-height: 44px;}
+    #mobileNav {max-height: calc(100dvh - 4rem); overflow-y: auto; background: white;}
+    #mobileNav a {display: flex; align-items: center; min-height: 44px;}
     #main {background: #f4faf8;}
     #main > section:not(#home):not(#about) {border-top: 1px solid #dcebe6;}
+    #main > section.gutter {padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(24px, 4vw, 48px); scroll-margin-top: 16px;}
+    #main > section.gutter > .mb-8 {margin-bottom: 24px;}
+    #main > section.gutter h2, #skills h2 {font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2;}
     .project-filter {transition: all 0.2s ease;}
     .project-filter.active {background: #111; color: white;}
     #skills {background: #dcefe9;}
+    @media (min-width: 768px) {
+      .family-layout {row-gap: 16px;}
+      .family-story {align-self: end;}
+      .family-photo {grid-column: 2; grid-row: 1 / 3;}
+      .family-life {grid-column: 1; grid-row: 2; align-self: start;}
+    }
     .software-viewport {overflow-x: auto;}
     .software-track, .software-list {display: flex; width: max-content;}
     .software-list {flex: none; gap: 12px; padding-right: 12px;}
@@ -41,6 +53,57 @@
     .software-viewport.is-animated:hover .software-track,
     .software-viewport.is-animated:focus-within .software-track {animation-play-state: paused;}
     @keyframes software-scroll {to {transform: translateX(-50%);}}
+    #main > #experience > .mb-8 {flex: none; margin-bottom: 8px;}
+    .work-timeline-scroll {flex: none; padding: 4px 0;}
+    .work-timeline-chart {width: 100%; padding: 0 6px;}
+    .work-timeline {position: relative; height: 120px;}
+    .work-timeline-year-axis {position: absolute; top: 44px; left: 0; right: 0; height: 32px; border-top: 2px solid #99c9bd;}
+    .work-timeline-year {position: absolute; top: 10px; color: #6b7280; font-size: 0.75rem; transform: translateX(-50%);}
+    .work-timeline-year::before {position: absolute; top: -15px; left: 50%; width: 1px; height: 8px; background: #99c9bd; content: "";}
+    .work-timeline-year:first-child {transform: none;}
+    .work-timeline-year:last-child {transform: translateX(-100%);}
+    .work-timeline-row {position: absolute; top: 0; left: var(--bar-start); width: var(--bar-width); height: 44px; border: 0; border-radius: 10px; background: transparent; padding: 0; cursor: pointer;}
+    .work-timeline-row--below {top: 76px;}
+    .work-timeline-row:hover .work-timeline-bar {filter: brightness(0.9);}
+    .work-timeline-row:focus-visible {z-index: 1; outline: 3px solid #0f766e; outline-offset: 2px;}
+    .work-timeline-bar {position: absolute; top: 13px; left: 0; width: 100%; height: 18px; border: 0; border-radius: 9999px; background: #b7d9d0; opacity: 0.65; transition: background-color 800ms ease, opacity 800ms ease;}
+    .work-timeline-row[aria-selected="true"] .work-timeline-bar {opacity: 1;}
+    .work-timeline-row[aria-selected="true"] .work-timeline-bar {background: #0f766e;}
+    .work-detail[hidden] {display: none;}
+    .work-card-layout {display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: "heading employer" "software employer" "highlights employer"; grid-template-rows: auto auto 1fr; align-items: start; gap: 20px 24px;}
+    .work-card-heading {grid-area: heading; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px;}
+    .work-card-heading > p:first-child {grid-column: 2; grid-row: 1 / 3; align-self: start; padding: 4px 10px; border-radius: 9999px; background: #dcefe9; white-space: nowrap;}
+    .work-card-heading h3 {grid-column: 1; margin-top: 0;}
+    .work-card-heading > p:last-child {grid-column: 1;}
+    .work-card-company {display: flex; align-items: center; gap: 10px;}
+    .work-card-company img {flex: none; width: 36px; height: 36px; border-radius: 6px; object-fit: contain;}
+    .work-card-highlights {grid-area: highlights;}
+    .work-card-software {grid-area: software;}
+    .work-card-layout > aside {grid-area: employer;}
+    .work-card-layout > aside img {width: 48px; height: 48px;}
+    .work-card-highlights li {line-height: 1.55;}
+    @media (max-width: 767px) {
+      .work-detail {padding: 16px;}
+      .work-card-layout {grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "software" "highlights" "employer"; gap: 16px;}
+      .work-card-heading {gap: 4px 8px;}
+      .work-card-heading > p:first-child {grid-row: 1; font-size: 0.75rem;}
+      .work-card-heading h3 {font-size: 1.125rem;}
+      .work-card-heading > p:last-child {grid-column: 1 / -1; margin-top: 0; font-size: 0.875rem;}
+    }
+    .experience-cards {--card-peek: clamp(24px, 3vw, 36px); display: grid; align-items: start; position: relative; overflow: hidden; padding: 4px var(--card-peek);}
+    .experience-cards > .work-detail {grid-area: 1 / 1; position: relative; width: 100%; min-width: 0;}
+    .experience-heading {display: flex; align-items: center; justify-content: space-between; gap: 8px 16px;}
+    .experience-controls {display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 12px;}
+    @media (max-width: 767px) {
+      .experience-heading {flex-direction: column; align-items: stretch;}
+      .experience-controls {gap: 8px;}
+    }
+    .experience-arrow {display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #b7d9d0; border-radius: 50%; background: white; color: #115e59;}
+    .experience-arrow:hover {background: #dcefe9;}
+    .experience-playback {min-height: 44px; padding: 8px; color: #115e59; font-size: 0.875rem;}
+    @media (max-width: 640px) {
+      .work-timeline-year:nth-child(even) {display: none;}
+    }
 
     /* Make all viewable images fill their containers and smoothly zoom on hover */
     img[data-viewable] {
@@ -58,6 +121,16 @@
       .overflow-hidden:hover > img[data-viewable] {
         transform: scale(1.05);
       }
+    }
+    #resume img[data-viewable] {height: auto; object-fit: contain; transform: none; will-change: auto;}
+    .resume-preview {position: relative; background: white;}
+    .resume-downloads {position: absolute; top: 8px; right: 8px; z-index: 1; display: flex; gap: 6px;}
+    .resume-downloads a {min-height: 28px; gap: 4px; padding: 4px 8px; font-size: 12px; line-height: 18px;}
+    .resume-downloads svg {width: 14px; height: 14px;}
+    @media (min-width: 768px) {
+      .resume-downloads {top: 12px; right: 12px; gap: 8px;}
+      .resume-downloads a {min-height: 44px; gap: 6px; padding: 8px 12px; font-size: 14px; line-height: 20px;}
+      .resume-downloads svg {width: 16px; height: 16px;}
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -77,29 +150,31 @@
     <div class="mx-auto flex max-w-6xl items-center justify-between gutter h-16">
       <a href="#home" class="font-bold tracking-tight">Zachary Swart</a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
+      <nav class="hidden lg:flex items-center gap-6 text-sm" aria-label="Primary">
         <a class="hover:opacity-80" href="#home">Home</a>
         <a class="hover:opacity-80" href="#about">About</a>
         <a class="hover:opacity-80" href="#education">Education</a>
-        <a class="hover:opacity-80" href="#skills">Software</a>
         <a class="hover:opacity-80" href="#experience">Experience</a>
+        <a class="hover:opacity-80" href="#resume">Resume</a>
+        <a class="hover:opacity-80" href="#skills">Software</a>
         <a class="hover:opacity-80" href="#projects">Projects</a>
         <a class="hover:opacity-80" href="#mission">Mission</a>
         <a class="hover:opacity-80" href="#contact">Contact</a>
       </nav>
 
       <!-- Mobile menu toggle -->
-      <button id="menuToggle" class="md:hidden rounded-full border px-3 py-1 text-sm" aria-controls="mobileNav" aria-expanded="false" aria-label="Open menu">Menu</button>
+      <button id="menuToggle" class="lg:hidden rounded-full border px-3 py-1 text-sm" aria-controls="mobileNav" aria-expanded="false" aria-label="Open menu">Menu</button>
     </div>
 
     <!-- Mobile nav -->
-    <nav id="mobileNav" class="md:hidden hidden border-t" aria-label="Mobile">
+    <nav id="mobileNav" class="lg:hidden hidden border-t" aria-label="Mobile">
       <div class="mx-auto max-w-6xl gutter py-3 grid grid-cols-2 gap-3 text-sm">
         <a class="rounded-lg border px-3 py-2" href="#home">Home</a>
         <a class="rounded-lg border px-3 py-2" href="#about">About</a>
         <a class="rounded-lg border px-3 py-2" href="#education">Education</a>
-        <a class="rounded-lg border px-3 py-2" href="#skills">Software</a>
         <a class="rounded-lg border px-3 py-2" href="#experience">Experience</a>
+        <a class="rounded-lg border px-3 py-2" href="#resume">Resume</a>
+        <a class="rounded-lg border px-3 py-2" href="#skills">Software</a>
         <a class="rounded-lg border px-3 py-2" href="#projects">Projects</a>
         <a class="rounded-lg border px-3 py-2" href="#mission">Mission</a>
         <a class="rounded-lg border px-3 py-2 col-span-2" href="#contact">Contact</a>
@@ -141,8 +216,8 @@
       <div class="mb-8">
         <h2 class="text-3xl sm:text-4xl font-bold">My Family</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-        <div class="max-w-none space-y-4">
+      <div class="family-layout grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="family-story max-w-none space-y-4">
           <div>
             <h3 class="text-lg font-semibold">Growing Up</h3>
             <p class="mt-2">
@@ -156,8 +231,14 @@
             </p>
           </div>
         </div>
-        <div class="overflow-hidden rounded-2xl border shadow-sm">
+        <div class="family-photo overflow-hidden rounded-2xl border shadow-sm">
           <img data-viewable src="/images/family/main.jpg" alt="My family in California" class="cursor-zoom-in" loading="lazy" decoding="async" />
+        </div>
+        <div class="family-life">
+          <h3 class="text-lg font-semibold">Life These Days</h3>
+          <p class="mt-2">
+            I've moved away from home, but I love going back to visit my family regularly. I'm working hard to build a future where I can have a family of my own.
+          </p>
         </div>
       </div>
     </section>
@@ -181,15 +262,15 @@
           </div>
           <div>
             <h3 class="text-lg font-semibold">Bachelor's Degree</h3>
-            <p class="mt-2">Business Analytics — in progress</p>
+            <p class="mt-2">Business Analytics</p>
           </div>
 
           <div>
             <h3 class="text-lg font-semibold">Certificates</h3>
             <ul class="mt-2 list-disc pl-5 space-y-1">
-              <li>Data Science — completed</li>
-              <li>Project Management — in progress</li>
-              <li>Cloud Computing — in progress</li>
+              <li>Data Science</li>
+              <li>Project Management</li>
+              <li>Cloud Computing</li>
             </ul>
           </div>
         </div>
@@ -209,9 +290,219 @@
 
     </section>
 
+    <!-- EXPERIENCE -->
+    <section id="experience" class="mx-auto max-w-6xl gutter py-16 scroll-mt-24">
+      <div class="experience-heading mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold">My Work Experience</h2>
+        <div class="experience-controls" role="group" aria-label="Experience card controls">
+          <button id="experience-playback" class="experience-playback" type="button" aria-pressed="false">Pause auto-play</button>
+          <span id="experience-position" class="text-sm text-gray-500" aria-live="off">1 / 4</span>
+          <button id="experience-previous" class="experience-arrow" type="button" aria-label="Previous experience">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+          </button>
+          <button id="experience-next" class="experience-arrow" type="button" aria-label="Next experience">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="work-timeline-scroll" role="region" aria-label="Work experience timeline from 2019 to 2027">
+        <div class="work-timeline-chart">
+          <div class="work-timeline">
+            <div class="work-timeline-year-axis" aria-hidden="true">
+              <span class="work-timeline-year" style="left: 0%">2019</span>
+              <span class="work-timeline-year" style="left: 12.5%">2020</span>
+              <span class="work-timeline-year" style="left: 25%">2021</span>
+              <span class="work-timeline-year" style="left: 37.5%">2022</span>
+              <span class="work-timeline-year" style="left: 50%">2023</span>
+              <span class="work-timeline-year" style="left: 62.5%">2024</span>
+              <span class="work-timeline-year" style="left: 75%">2025</span>
+              <span class="work-timeline-year" style="left: 87.5%">2026</span>
+              <span class="work-timeline-year" style="left: 100%">2027</span>
+            </div>
+          <div role="tablist" aria-label="Select a work experience" aria-orientation="horizontal">
+            <button id="experience-tab-fabricator" class="work-timeline-row" style="--bar-start: 2.083%; --bar-width: 31.25%" type="button" role="tab" aria-selected="true" aria-controls="experience-panel-fabricator" aria-label="Fabricator, March 2019 through August 2021" tabindex="0">
+              <span class="work-timeline-bar" aria-hidden="true"></span>
+            </button>
+            <button id="experience-tab-career-center" class="work-timeline-row" style="--bar-start: 75%; --bar-width: 12.5%" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-career-center" aria-label="Success Mentor, January through December 2025" tabindex="-1">
+              <span class="work-timeline-bar" aria-hidden="true"></span>
+            </button>
+            <button id="experience-tab-sql-ta" class="work-timeline-row work-timeline-row--below" style="--bar-start: 78.125%; --bar-width: 9.375%" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-sql-ta" aria-label="SQL Teaching Assistant, April through December 2025" tabindex="-1">
+              <span class="work-timeline-bar" aria-hidden="true"></span>
+            </button>
+            <button id="experience-tab-data-science" class="work-timeline-row" style="--bar-start: 87.5%; --bar-width: 12.5%" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-data-science" aria-label="Data Science Intern, January 2026 through January 2027" tabindex="-1">
+              <span class="work-timeline-bar" aria-hidden="true"></span>
+            </button>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-cards">
+        <article id="experience-panel-fabricator" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" role="tabpanel" aria-labelledby="experience-tab-fabricator" tabindex="0">
+          <div class="work-card-layout">
+            <div class="work-card-heading">
+              <p class="text-sm font-medium text-teal-800">2 years</p>
+              <h3 class="mt-1 text-xl font-semibold">Fabricator</h3>
+              <p class="work-card-company mt-1 text-gray-600"><img src="/images/logos/specialized-dairy-service.png" alt="" width="36" height="36" /><span>Specialized Dairy Service</span></p>
+            </div>
+              <div class="work-card-highlights">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
+                  <li>I designed and built automation components for dairy equipment, and I still help with occasional projects.</li>
+                </ul>
+              </div>
+              <div class="work-card-software">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
+                <p class="mt-2 text-sm text-gray-600">No software listed for this role.</p>
+              </div>
+            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Jason Swart">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="/images/recommendations/jason-swart.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-700">Jason Swart</p>
+              </div>
+              <p class="mt-3 text-sm text-gray-500">No recommendation provided yet.</p>
+            </aside>
+          </div>
+        </article>
+
+        <article id="experience-panel-career-center" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" role="tabpanel" aria-labelledby="experience-tab-career-center" tabindex="0">
+          <div class="work-card-layout">
+            <div class="work-card-heading">
+              <p class="text-sm font-medium text-teal-800">1 year</p>
+              <h3 class="mt-1 text-xl font-semibold">Success Mentor</h3>
+              <p class="work-card-company mt-1 text-gray-600"><img src="/images/logos/byui.png" alt="" width="36" height="36" /><span>BYU-Idaho Career Center</span></p>
+            </div>
+              <div class="work-card-highlights">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
+                  <li>I helped students with their resumes, practiced interviews with them, and supported their job searches in more than 375 appointments. Those appointments received a 98% satisfaction rating.</li>
+                  <li>I built a VBA tool that saved our team 45 minutes of manual review per report.</li>
+                  <li>I used Qualtrics survey responses to build three Power BI dashboards so our Career Center could track student confidence and appointment outcomes.</li>
+                </ul>
+              </div>
+              <div class="work-card-software">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
+                <ul class="mt-2 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
+                </ul>
+              </div>
+            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Sheila Wener recommendation">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="/images/recommendations/sheila-wener.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-700">Sheila Wener</p>
+              </div>
+              <blockquote class="mt-3 text-sm leading-relaxed text-gray-700">“When I hired Zach, I heard from multiple faculty at BYUI that they loved him and they were so glad I hired him. It is evident now why I kept hearing this from so many people, Zach has been a wonderful addition to the team. He brings a great energy and his positive, happy vibe is contagious. He is curious and he sees connections to the work done here and the technologies and skills he learns in the classroom and through his own study and applies them. He has a great work ethic and has been a strong example to his team. I am so lucky Zach found his way to my team and he will be a great asset to any organization when he graduates from BYUI.”</blockquote>
+            </aside>
+          </div>
+        </article>
+
+        <article id="experience-panel-sql-ta" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" role="tabpanel" aria-labelledby="experience-tab-sql-ta" tabindex="0">
+          <div class="work-card-layout">
+            <div class="work-card-heading">
+              <p class="text-sm font-medium text-teal-800">9 months</p>
+              <h3 class="mt-1 text-xl font-semibold">SQL Teaching Assistant</h3>
+              <p class="work-card-company mt-1 text-gray-600"><img src="/images/logos/byui.png" alt="" width="36" height="36" /><span>BYU-Idaho</span></p>
+            </div>
+              <div class="work-card-highlights">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
+                  <li>I worked one-on-one with more than 30 students to help them understand SQL topics like joins, CTEs, window functions, and subqueries.</li>
+                  <li>I rewrote four exams and 14 assignments to make the instructions easier for students to follow and the grading more consistent.</li>
+                </ul>
+              </div>
+              <div class="work-card-software">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
+                <ul class="mt-2 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">MySQL</li>
+                </ul>
+              </div>
+            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Eric Baron recommendation">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="/images/recommendations/eric-baron.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-700">Eric Baron</p>
+              </div>
+              <blockquote class="mt-3 text-sm leading-relaxed text-gray-700">“Zach was a fantastic TA for my SQL course. He graded tough exams carefully, helped us keep the coursework up to date, filled in to teach, and always brought fresh ideas. He's reliable, proactive, and always ready to help students. Anyone would be lucky to have him in their team.”</blockquote>
+            </aside>
+          </div>
+        </article>
+
+        <article id="experience-panel-data-science" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" role="tabpanel" aria-labelledby="experience-tab-data-science" tabindex="0">
+          <div class="work-card-layout">
+            <div class="work-card-heading">
+              <p class="text-sm font-medium text-teal-800">1 year</p>
+              <h3 class="mt-1 text-xl font-semibold">Data Science Intern</h3>
+              <p class="work-card-company mt-1 text-gray-600"><img src="/images/logos/church-of-jesus-christ.png" alt="" width="36" height="36" /><span>The Church of Jesus Christ of Latter-day Saints</span></p>
+            </div>
+              <div class="work-card-highlights">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
+                  <li>I built and maintained Power BI reports that helped internal teams and external providers make decisions across a multi-billion-dollar portfolio. I also used whiteboard sketches to work through ideas, which my supervisor appreciated.</li>
+                  <li>I helped my team move our Power BI Project (PBIP) work into GitHub and start using GitHub Copilot. Version control made it easier for us to work together, and Copilot helped us explore and refine changes.</li>
+                  <li>I built a ticketing system with Power Automate and SharePoint Lists so our team could track requests more easily. I also set up automated emails that turned Power BI query results into Excel files and sent them out.</li>
+                  <li>I used Power BI parameters to bring our Area, Regional, and FM Group perspectives into one report, so people could switch views without opening separate reports.</li>
+                  <li>I taught myself the basics of Databricks and used SQL to create and update tables for our semantic model.</li>
+                </ul>
+              </div>
+              <div class="work-card-software">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
+                <ul class="mt-2 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Databricks</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Microsoft Fabric</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">GitHub</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">GitHub Copilot</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">ChatGPT</li>
+                </ul>
+              </div>
+            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Erick Hanks">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="/images/recommendations/erick-hanks.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-700">Erick Hanks</p>
+              </div>
+              <p class="mt-3 text-sm text-gray-500">No recommendation provided yet.</p>
+            </aside>
+          </div>
+        </article>
+      </div>
+
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="mx-auto max-w-6xl gutter py-16">
+      <div class="mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold">My Resume</h2>
+      </div>
+            <div class="resume-preview overflow-hidden rounded-xl border shadow-sm">
+              <div class="resume-downloads" aria-label="Download resume">
+                <a href="/assets/Zachary_Swart_Resume.pdf" download
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-red-600 text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1 text-sm font-medium transition">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4"><path d="M10 2v8m0 0l3-3m-3 3L7 7M4 14h12v2H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="sr-only">Download resume </span>PDF
+                </a>
+                <a href="/assets/Zachary_Swart_Resume.docx" download
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-blue-600 text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1 text-sm font-medium transition">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4"><path d="M10 2v8m0 0l3-3m-3 3L7 7M4 14h12v2H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="sr-only">Download resume </span>DOCX
+                </a>
+              </div>
+              <img data-viewable data-full-src="/images/resume/preview-large.jpg"
+                src="/images/resume/preview-large.jpg"
+                srcset="/images/resume/preview.jpg 823w, /images/resume/preview-large.jpg 2560w"
+                sizes="(min-width: 1152px) 1070px, calc(100vw - 80px)"
+                width="2560" height="3312" alt="Resume preview" class="cursor-zoom-in" loading="lazy" decoding="async" />
+        </div>
+    </section>
+
     <!-- SOFTWARE -->
     <section id="skills" aria-label="Software I work with">
       <div class="mx-auto max-w-6xl gutter py-10">
+        <h2 class="mb-6 font-bold">Software I Work With</h2>
         <div id="softwareViewport" class="software-viewport" tabindex="0" aria-label="Software icons. Focus or hover to pause scrolling.">
           <div class="software-track">
             <ul class="software-list">
@@ -237,168 +528,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="mx-auto max-w-6xl gutter py-16">
-      <div class="mb-8">
-        <h2 class="text-3xl sm:text-4xl font-bold">My Work Experience</h2>
-      </div>
-        <div class="space-y-4">
-
-          <div class="rounded-2xl border bg-white p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="md:col-span-2 min-w-0">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <h3 class="text-lg font-semibold">Data Science Intern</h3>
-                <p class="mt-1 text-sm text-gray-600">The Church of Jesus Christ of Latter-day Saints</p>
-              </div>
-              <div class="shrink-0 text-right text-xs font-medium text-gray-500">
-                <p class="leading-7">Jan 2026 – Jan 2027</p>
-                <p class="mt-1">1 Year</p>
-              </div>
-            </div>
-            <ul class="mt-2 text-sm text-gray-700 list-disc pl-5 space-y-1">
-              <li>I built and maintained Power BI reports for internal teams and external providers, helping them make decisions across a multi-billion-dollar portfolio. My supervisor appreciated my whiteboard sketches.</li>
-              <li>I helped my team bring our Power BI Project (PBIP) work into GitHub and adopt GitHub Copilot. Version control made it easier to work together, and Copilot helped us explore and refine changes.</li>
-              <li>I built a ticketing system with Power Automate and SharePoint Lists to make team requests easier to track. I also set up emails that turned Power BI query results into Excel files and sent them automatically.</li>
-              <li>We had separate reports for Area, Regional, and FM Group views. I brought those perspectives together with Power BI parameters, so people could switch views in one report.</li>
-              <li>Databricks was completely new to me. I taught myself the basics and used SQL to create and update tables for our semantic model.</li>
-            </ul>
-            <ul aria-label="Data Science Intern software" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">Databricks</li>
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">Fabric</li>
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">GitHub</li>
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">GitHub Copilot</li>
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">ChatGPT</li>
-            </ul>
-            </div>
-            <aside aria-label="Data Science Intern recommendation placeholder" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
-              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
-              <div class="mt-3 flex items-center gap-3">
-                <img src="/images/recommendations/erick-hanks.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
-                <p class="text-sm font-semibold text-gray-600">Erick Hanks</p>
-              </div>
-              <p class="mt-3 text-sm text-gray-500">Recommendation coming soon.</p>
-            </aside>
-          </div>
-
-          <div class="rounded-2xl border bg-white p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="md:col-span-2 min-w-0">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <h3 class="text-lg font-semibold">SQL Teaching Assistant</h3>
-                <p class="mt-1 text-sm text-gray-600">BYU-Idaho</p>
-              </div>
-              <div class="shrink-0 text-right text-xs font-medium text-gray-500">
-                <p class="leading-7">Apr 2025 – Dec 2025</p>
-                <p class="mt-1">9 Months</p>
-              </div>
-            </div>
-            <ul class="mt-2 text-sm text-gray-700 list-disc pl-5 space-y-1">
-              <li>I spent time one-on-one with more than 30 students, helping them work through SQL topics like joins, CTEs, window functions, and subqueries.</li>
-              <li>I also rewrote four exams and 14 assignments so students could follow the instructions more easily and grading would be more consistent.</li>
-            </ul>
-            <ul aria-label="SQL Teaching Assistant software" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">MySQL</li>
-            </ul>
-            </div>
-            <aside aria-label="SQL Teaching Assistant recommendation" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
-              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
-              <div class="mt-3 flex items-center gap-3">
-                <img src="/images/recommendations/eric-baron.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
-                <p class="text-sm font-semibold text-gray-600">Eric Baron</p>
-              </div>
-              <blockquote class="mt-3 text-sm text-gray-700">“Zach was a fantastic TA for my SQL course. He graded tough exams carefully, helped us keep the coursework up to date, filled in to teach, and always brought fresh ideas. He's reliable, proactive, and always ready to help students. Anyone would be lucky to have him in their team.”</blockquote>
-            </aside>
-          </div>
-
-          <div class="rounded-2xl border bg-white p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="md:col-span-2 min-w-0">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <h3 class="text-lg font-semibold">Success Mentor & Survey Researcher</h3>
-                <p class="mt-1 text-sm text-gray-600">BYU-Idaho Career Center</p>
-              </div>
-              <div class="shrink-0 text-right text-xs font-medium text-gray-500">
-                <p class="leading-7">Jan 2025 – Dec 2025</p>
-                <p class="mt-1">1 Year</p>
-              </div>
-            </div>
-            <ul class="mt-2 text-sm text-gray-700 list-disc pl-5 space-y-1">
-              <li>In more than 375 appointments, I helped students work through resumes, interview practice, and job searches. Those appointments received a 98% satisfaction rating.</li>
-              <li>I built a VBA tool that saved the team 45 minutes of manual review per report.</li>
-              <li>I turned Qualtrics survey responses into three Power BI dashboards to help the Career Center track student confidence and appointment outcomes.</li>
-            </ul>
-            <ul aria-label="Career Center software" class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
-              <li class="rounded-full bg-teal-100 px-2.5 py-1">Qualtrics</li>
-            </ul>
-            </div>
-            <aside aria-label="Career Center recommendation" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
-              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
-              <div class="mt-3 flex items-center gap-3">
-                <img src="/images/recommendations/sheila-wener.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
-                <p class="text-sm font-semibold text-gray-600">Sheila Wener</p>
-              </div>
-              <blockquote class="mt-3 text-sm text-gray-700">“When I hired Zach, I heard from multiple faculty at BYUI that they loved him and they were so glad I hired him. It is evident now why I kept hearing this from so many people, Zach has been a wonderful addition to the team. He brings a great energy and his positive, happy vibe is contagious. He is curious and he sees connections to the work done here and the technologies and skills he learns in the classroom and through his own study and applies them. He has a great work ethic and has been a strong example to his team. I am so lucky Zach found his way to my team and he will be a great asset to any organization when he graduates from BYUI.”</blockquote>
-            </aside>
-          </div>
-
-          <div class="rounded-2xl border bg-white p-5 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="md:col-span-2 min-w-0">
-              <div class="flex items-start justify-between gap-3">
-                <div class="min-w-0">
-                  <h3 class="text-lg font-semibold">Fabricator</h3>
-                  <p class="mt-1 text-sm text-gray-600">Specialized Dairy Service</p>
-                </div>
-                <p class="shrink-0 text-right text-xs font-medium leading-7 text-gray-500">2 Years</p>
-              </div>
-              <p class="mt-2 text-sm text-gray-700">I designed and built automation components for dairy equipment, and I still help with occasional projects.</p>
-            </div>
-            <aside aria-label="Specialized Dairy Service recommendation placeholder" class="rounded-xl border border-dashed border-gray-300 bg-white/70 p-4">
-              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
-              <div class="mt-3 flex items-center gap-3">
-                <img src="/images/recommendations/jason-swart.jpg" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
-                <p class="text-sm font-semibold text-gray-600">Jason Swart</p>
-              </div>
-              <p class="mt-3 text-sm text-gray-500">Recommendation coming soon.</p>
-            </aside>
-          </div>
-        </div>
-
-    </section>
-
-    <!-- RESUME -->
-    <section id="resume" class="mx-auto max-w-6xl gutter py-16">
-      <div class="mb-8">
-        <h2 class="text-3xl sm:text-4xl font-bold">My Resume</h2>
-      </div>
-        <div class="max-w-xl">
-          <div class="rounded-2xl border p-4 shadow-sm bg-white">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <h3 class="font-semibold">Resume Preview</h3>
-              <div class="flex flex-wrap items-center gap-2" aria-label="Download resume">
-                <a href="/assets/Zachary_Swart_Resume.pdf" download
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-red-600 text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1 text-sm font-medium transition">
-                  <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4"><path d="M10 2v8m0 0l3-3m-3 3L7 7M4 14h12v2H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="sr-only">Download resume </span>PDF
-                </a>
-                <a href="/assets/Zachary_Swart_Resume.docx" download
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-blue-600 text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1 text-sm font-medium transition">
-                  <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4"><path d="M10 2v8m0 0l3-3m-3 3L7 7M4 14h12v2H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="sr-only">Download resume </span>DOCX
-                </a>
-              </div>
-            </div>
-            <div class="overflow-hidden rounded-xl border shadow-sm">
-              <img data-viewable src="/images/resume/preview.jpg" alt="Resume preview" class="cursor-zoom-in" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </div>
     </section>
 
     <!-- PROJECTS -->
@@ -446,7 +575,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/excel/project-1/1.jpg" alt="Investment dashboard showing growth projections and portfolio performance"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-green-600/90 text-white text-[11px] px-2 py-1 rounded shadow">Main Dashboard</span>
             </div>
           </button>
 
@@ -455,7 +583,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/excel/project-1/2.jpg" alt="Portfolio summary comparing weekly balances, targets, and gains"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-green-600/90 text-white text-[11px] px-2 py-1 rounded shadow">Portfolio Summary</span>
             </div>
           </button>
 
@@ -464,7 +591,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/excel/project-1/3.jpg" alt="Spreadsheet of weekly dates and investment growth projections"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-green-600/90 text-white text-[11px] px-2 py-1 rounded shadow">Calculations Table</span>
             </div>
           </button>
 
@@ -495,7 +621,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/excel/project-2/1.jpg" alt="Theater survey ratings dashboard showing responses by score"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-green-600/90 text-white text-[11px] px-2 py-1 rounded shadow">Overall Ratings</span>
             </div>
           </button>
 
@@ -504,7 +629,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/excel/project-2/2.jpg" alt="Theater attendance dashboard showing visit frequency and reasons for attending"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-green-600/90 text-white text-[11px] px-2 py-1 rounded shadow">Attendance Insights</span>
             </div>
           </button>
 
@@ -513,7 +637,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/excel/project-2/3.jpg" alt="Theater survey dashboard comparing sources of marketing awareness"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-green-600/90 text-white text-[11px] px-2 py-1 rounded shadow">Marketing Information</span>
             </div>
           </button>
 
@@ -522,7 +645,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/excel/project-2/4.jpg" alt="Theater survey dashboard showing ticket purchase methods and expected prices"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-green-600/90 text-white text-[11px] px-2 py-1 rounded shadow">Ticket Price &amp; Purchase</span>
             </div>
           </button>
 
@@ -531,7 +653,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/excel/project-2/5.jpg" alt="Theater survey dashboard comparing experience and satisfaction ratings"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-green-600/90 text-white text-[11px] px-2 py-1 rounded shadow">Experience Metrics</span>
             </div>
           </button>
 
@@ -558,7 +679,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/powerbi/project-1/1.jpg" alt="Adventure Works report summarizing a merger recommendation"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-amber-500/90 text-white text-[11px] px-2 py-1 rounded shadow">Company Overview</span>
             </div>
           </button>
 
@@ -566,7 +686,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/powerbi/project-1/2.jpg" alt="Adventure Works customer analysis showing sales by age, gender, and category"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-amber-500/90 text-white text-[11px] px-2 py-1 rounded shadow">Customer Analysis</span>
             </div>
           </button>
 
@@ -574,7 +693,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/powerbi/project-1/3.jpg" alt="Adventure Works margin analysis comparing product categories and trends"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-amber-500/90 text-white text-[11px] px-2 py-1 rounded shadow">Marginal Analysis</span>
             </div>
           </button>
 
@@ -601,7 +719,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/powerbi/project-2/1.jpg" alt="Career Center survey dashboard showing mentor ratings and student feedback"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-amber-500/90 text-white text-[11px] px-2 py-1 rounded shadow">Mentor Performance</span>
             </div>
           </button>
 
@@ -609,7 +726,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/powerbi/project-2/2.jpg" alt="Career Center dashboard comparing appointment feedback and helpful resources"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-amber-500/90 text-white text-[11px] px-2 py-1 rounded shadow">Appointment Effectiveness</span>
             </div>
           </button>
 
@@ -617,7 +733,6 @@
             <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
               <img data-viewable src="/images/projects/powerbi/project-2/3.jpg" alt="Career Center dashboard showing changes in student confidence and useful resources"
                   class="object-cover cursor-zoom-in transition group-hover:scale-105">
-              <span class="absolute top-2 left-2 bg-amber-500/90 text-white text-[11px] px-2 py-1 rounded shadow">Confidence Overview</span>
             </div>
           </button>
 
@@ -631,7 +746,7 @@
       <div class="mb-8">
         <h2 class="text-3xl sm:text-4xl font-bold">My Mission in Colorado Springs, CO</h2>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <div id="mission-gallery" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <div class="lg:col-span-1">
           <div class="overflow-hidden rounded-2xl border shadow-sm">
             <img data-viewable src="/images/mission/main.jpg" alt="Red rock formations in Garden of the Gods near Colorado Springs" class="cursor-zoom-in" loading="lazy" decoding="async" />
@@ -920,32 +1035,163 @@
     softwareTrack.appendChild(softwareCopy);
     softwareViewport.classList.add('is-animated');
 
-    // MOBILE NAV (single merged handler + scroll lock + close-on-link)
+    const experienceTabs = [...document.querySelectorAll('#experience [role="tab"]')];
+    const experiencePanels = [...document.querySelectorAll('#experience [role="tabpanel"]')];
+    const experienceSection = document.getElementById('experience');
+    const experiencePlayback = document.getElementById('experience-playback');
+    const experiencePosition = document.getElementById('experience-position');
+    const experienceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let experienceIndex = 0;
+    let experienceTimer;
+    let experiencePaused = experienceMotion.matches;
+    let experienceHovered = false;
+    let experienceVisible = false;
+
+    function scheduleExperienceAdvance() {
+      window.clearTimeout(experienceTimer);
+      if (experiencePaused || experienceHovered || !experienceVisible || document.hidden ||
+          experienceSection.contains(document.activeElement) ||
+          !document.getElementById('lightbox').classList.contains('hidden')) return;
+      const transitionRemaining = Math.max(0, ...experiencePanels[experienceIndex].getAnimations().map(animation =>
+        animation.effect.getComputedTiming().endTime - (animation.currentTime ?? 0)
+      ));
+      experienceTimer = window.setTimeout(() => advanceExperience(1), 3500 + transitionRemaining);
+    }
+
+    function updateExperiencePlayback() {
+      experiencePlayback.textContent = experiencePaused ? 'Start auto-play' : 'Pause auto-play';
+      experiencePlayback.setAttribute('aria-pressed', String(experiencePaused));
+      scheduleExperienceAdvance();
+    }
+
+    function selectExperienceTab(tab, moveFocus = false, direction) {
+      const nextIndex = experienceTabs.indexOf(tab);
+      const changed = nextIndex !== experienceIndex;
+      const previousIndex = experienceIndex;
+      const slideDirection = direction ?? (nextIndex > experienceIndex ? 1 : -1);
+      const jumping = direction === undefined && Math.abs(nextIndex - previousIndex) > 1;
+      experienceIndex = nextIndex;
+      experienceTabs.forEach(item => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      const panelOffset = (index, selectedIndex) => {
+        const count = experiencePanels.length;
+        return (index - selectedIndex + count + Math.floor(count / 2)) % count - Math.floor(count / 2);
+      };
+      const panelTransform = offset => `translateX(calc(${offset * 100}% + ${offset * 12}px))`;
+      experiencePanels.forEach((panel, index) => {
+        const currentTransform = getComputedStyle(panel).transform;
+        panel.getAnimations().forEach(animation => animation.cancel());
+        const selected = index === nextIndex;
+        const oldOffset = panelOffset(index, previousIndex);
+        const nextOffset = panelOffset(index, nextIndex);
+        panel.hidden = false;
+        panel.inert = !selected;
+        panel.setAttribute('aria-hidden', String(!selected));
+        panel.style.transform = panelTransform(nextOffset);
+        if (selected && changed) panel.scrollTop = 0;
+        if (jumping && index !== previousIndex && !selected) return;
+        if (changed && !experienceMotion.matches &&
+            (Math.abs(nextOffset - oldOffset) <= 1 || selected || index === previousIndex)) {
+          const from = selected && (jumping || Math.abs(oldOffset) > 1) ? panelTransform(slideDirection) : currentTransform;
+          const to = index === previousIndex && (jumping || Math.abs(nextOffset) > 1) ?
+            panelTransform(-slideDirection) : panelTransform(nextOffset);
+          panel.animate([
+            { transform: from },
+            { transform: to }
+          ], { duration: 2000, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' });
+        }
+      });
+      experiencePosition.textContent = `${experienceIndex + 1} / ${experienceTabs.length}`;
+      if (moveFocus) tab.focus();
+      scheduleExperienceAdvance();
+    }
+
+    function advanceExperience(direction) {
+      const nextIndex = (experienceIndex + direction + experienceTabs.length) % experienceTabs.length;
+      selectExperienceTab(experienceTabs[nextIndex], false, direction);
+    }
+
+    experienceTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectExperienceTab(tab));
+      tab.addEventListener('keydown', event => {
+        let nextIndex;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % experienceTabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + experienceTabs.length) % experienceTabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = experienceTabs.length - 1;
+        else return;
+
+        event.preventDefault();
+        selectExperienceTab(experienceTabs[nextIndex], true);
+      });
+    });
+    if (experienceTabs.length) selectExperienceTab(experienceTabs[0]);
+    document.getElementById('experience-previous').addEventListener('click', () => advanceExperience(-1));
+    document.getElementById('experience-next').addEventListener('click', () => advanceExperience(1));
+    experiencePlayback.addEventListener('click', () => {
+      experiencePaused = !experiencePaused;
+      updateExperiencePlayback();
+    });
+    experienceSection.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      experienceHovered = true;
+      scheduleExperienceAdvance();
+    });
+    experienceSection.addEventListener('pointerleave', () => {
+      experienceHovered = false;
+      scheduleExperienceAdvance();
+    });
+    experienceSection.addEventListener('focusin', scheduleExperienceAdvance);
+    experienceSection.addEventListener('focusout', () => window.setTimeout(scheduleExperienceAdvance, 0));
+    document.addEventListener('visibilitychange', scheduleExperienceAdvance);
+    experienceMotion.addEventListener('change', () => {
+      if (experienceMotion.matches) {
+        experiencePaused = true;
+        selectExperienceTab(experienceTabs[experienceIndex]);
+        updateExperiencePlayback();
+      }
+    });
+    new IntersectionObserver(entries => {
+      experienceVisible = entries[0].isIntersecting;
+      scheduleExperienceAdvance();
+    }).observe(experienceSection);
+    updateExperiencePlayback();
+
     const menuToggle = document.getElementById('menuToggle');
     const mobileNav  = document.getElementById('mobileNav');
+    const desktopNav = window.matchMedia('(min-width: 1024px)');
 
-    function setScrollLock(lock) { document.body.style.overflow = lock ? 'hidden' : ''; }
+    function setMenuOpen(open) {
+      mobileNav.classList.toggle('hidden', !open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      const lightboxOpen = !document.getElementById('lightbox').classList.contains('hidden');
+      document.body.style.overflow = open || lightboxOpen ? 'hidden' : '';
+    }
 
-    menuToggle?.addEventListener('click', () => {
-      const willOpen = mobileNav.classList.contains('hidden'); // state BEFORE toggle
-      mobileNav.classList.toggle('hidden');
-
-      // aria state after toggle
-      menuToggle.setAttribute('aria-expanded', String(willOpen));
-      menuToggle.setAttribute('aria-label', willOpen ? 'Close menu' : 'Open menu');
-
-      // lock body scroll only when opening
-      setScrollLock(willOpen);
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(mobileNav.classList.contains('hidden'));
     });
 
-    // Close mobile nav on link click
-    [...document.querySelectorAll('#mobileNav a')].forEach(a => {
-      a.addEventListener('click', () => {
-        mobileNav.classList.add('hidden');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open menu');
-        setScrollLock(false);
-      });
+    document.querySelectorAll('header a').forEach(link => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !mobileNav.classList.contains('hidden')) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!mobileNav.classList.contains('hidden') && !event.target.closest('header')) {
+        setMenuOpen(false);
+      }
+    });
+    desktopNav.addEventListener('change', () => {
+      setMenuOpen(false);
     });
 
     // SIMPLE LIGHTBOX WITH A11Y
@@ -958,6 +1204,7 @@
       lightboxImage.alt = alt;
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
+      scheduleExperienceAdvance();
       lightboxClose.focus();
       document.body.style.overflow = 'hidden';
     }
@@ -966,6 +1213,7 @@
       lightbox.classList.remove('flex');
       lightboxImage.src = '';
       document.body.style.overflow = '';
+      scheduleExperienceAdvance();
     }
 
     document.addEventListener('keydown', (e) => {
@@ -985,7 +1233,7 @@
       // Any standalone image can open in the lightbox
       const img = e.target.closest('img[data-viewable]');
       if (img && !lightbox.contains(img)) {
-        openLightbox(img.currentSrc || img.src, img.alt || 'Image preview');
+        openLightbox(img.dataset.fullSrc || img.currentSrc || img.src, img.alt || 'Image preview');
         return;
       }
       if (e.target === lightbox || e.target === lightboxClose) {

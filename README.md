@@ -15,6 +15,18 @@ Commit the generated `assets/tailwind.css` with site changes. Rerun the build af
 
 Work experience cards include workplace photo thumbnails that open in the image viewer. At widths below 768px, the Data Science Internship is selected initially, only the selected card determines the carousel height, and navigation is manual. At wider widths, the carousel reserves room for its tallest card and supports auto-play. Reduced-motion preferences disable slide animations and start auto-play paused.
 
+## Image previews
+
+The page loads smaller WebP previews from `images/previews/`. Full-size JPEGs remain available through `data-full-src` on images and `data-fullsrc` on gallery buttons, so the image viewer retains the original detail. Images include dimensions to reserve space while loading.
+
+After replacing or adding JPEGs, regenerate previews on macOS with `sips` and `cwebp` available:
+
+```sh
+python3 scripts/build-image-previews.py
+```
+
+Use the generated WebP as the image's `src`, keeping the original JPEG as its full-size viewer source. Commit the generated previews; GitHub Pages does not generate them.
+
 The Databricks, GitHub, GitHub Copilot, ChatGPT, Claude, and Gemini icons come from [Simple Icons](https://simpleicons.org/), released under CC0. Brand names and logos remain subject to their owners' trademark policies.
 
 The VS Code, Xcode, and MySQL icons come from [Devicon](https://github.com/devicons/devicon) under the MIT license; see `images/logos/DEVICON-LICENSE`. The Power BI icon comes from [vscode-icons](https://github.com/vscode-icons/vscode-icons) under the MIT license; see `images/logos/VSCODE-ICONS-LICENSE`.

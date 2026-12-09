@@ -13,7 +13,13 @@ npm run build:css
 
 Commit the generated `assets/tailwind.css` with site changes. Rerun the build after changing Tailwind classes in `index.html` or its configuration.
 
+The stylesheet URL includes a version query; bump it when updating the generated styles so returning visitors receive the new button and layout styles.
+
 Work experience cards include workplace photo thumbnails that open in the image viewer. At widths below 768px, the Data Science Internship is selected initially, only the selected card determines the carousel height, and navigation is manual. At wider widths, the carousel reserves room for its tallest card and supports auto-play. Reduced-motion preferences disable slide animations and start auto-play paused.
+
+An explicit Start resumes desktop auto-play even while the controls retain focus or the section is hovered. Further manual navigation restores pause-on-interaction; offscreen content, hidden pages, and the image viewer still suspend playback. Run the carousel regression tests with `node --test tests/experience-autoplay.test.cjs`.
+
+The resume's PDF and DOCX download buttons sit in a separate toolbar above the preview so they never cover its text. They use the same rounded styling and download icon as the hero button, with 44px minimum touch targets. Clicking the preview still opens the sharp original image.
 
 ## Image previews
 

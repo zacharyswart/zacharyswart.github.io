@@ -19,6 +19,8 @@ Work experience cards include workplace photo thumbnails that open in the image 
 
 The page loads smaller WebP previews from `images/previews/`. Full-size JPEGs remain available through `data-full-src` on images and `data-fullsrc` on gallery buttons, so the image viewer retains the original detail. Images include dimensions to reserve space while loading.
 
+Photo previews use a maximum 560px edge at quality 55; project screenshots use 640px at quality 65. The resume keeps its 1280px-wide, quality-82 preview. Preview URLs include a version query; bump it when changing image compression to refresh cached files.
+
 After replacing or adding JPEGs, regenerate previews on macOS with `sips` and `cwebp` available:
 
 ```sh

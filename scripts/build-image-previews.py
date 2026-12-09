@@ -3,12 +3,14 @@
 from pathlib import Path
 import re
 import subprocess
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent.parent
 html = (ROOT / "index.html").read_text()
 sources = set()
 for path in re.findall(r'(?:src|data-fullsrc|data-full-src)="(/images/[^"]+)"', html):
+    path = urlsplit(path).path
     if path.startswith("/images/previews/"):
         path = path.replace("/images/previews/", "/images/", 1)
         path = str(Path(path).with_suffix(".jpg"))
@@ -27,13 +29,19 @@ for path in sorted(sources):
     height = int(re.search(r"pixelHeight: (\d+)", properties).group(1))
     if path.startswith("/images/resume/"):
         scale = min(1, 1280 / width)
+        quality = 82
     else:
-        limit = 128 if path.startswith(("/images/logos/", "/images/recommendations/")) else 960
+        if path.startswith(("/images/logos/", "/images/recommendations/")):
+            limit, quality = 96, 65
+        elif path.startswith("/images/projects/"):
+            limit, quality = 640, 65
+        else:
+            limit, quality = 560, 55
         scale = min(1, limit / max(width, height))
     target = ROOT / "images/previews" / Path(path).relative_to("/images").with_suffix(".webp")
     target.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
-        ["cwebp", "-quiet", "-q", "82", "-m", "6", "-metadata", "none",
+        ["cwebp", "-quiet", "-q", str(quality), "-m", "6", "-metadata", "none",
          "-resize", str(round(width * scale)), str(round(height * scale)),
          str(source), "-o", str(target)],
         check=True,

@@ -19,7 +19,9 @@ Work experience cards include workplace photo thumbnails that open in the image 
 
 An explicit Start resumes desktop auto-play even while the controls retain focus or the section is hovered. Further manual navigation restores pause-on-interaction; offscreen content, hidden pages, and the image viewer still suspend playback. Run the carousel regression tests with `node --test tests/experience-autoplay.test.cjs`.
 
-The resume's PDF and DOCX download buttons sit in a separate toolbar above the preview so they never cover its text. They use the same rounded styling and download icon as the hero button, with 44px minimum touch targets. Clicking the preview still opens the sharp original image.
+The resume's PDF and DOCX download buttons overlay the preview's top-right corner. They use the same rounded styling and download icon as the hero button, with 44px minimum touch targets. Clicking the preview still opens the sharp original image.
+
+Section headings and selected content gently reveal once as they enter the viewport. Content remains visible without JavaScript or IntersectionObserver, and reduced-motion preferences disable the animation.
 
 ## Image previews
 

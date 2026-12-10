@@ -15,11 +15,13 @@ Commit the generated `assets/tailwind.css` with site changes. Rerun the build af
 
 The stylesheet URL includes a version query; bump it when updating the generated styles so returning visitors receive the new button and layout styles.
 
-Work experience cards include workplace photo thumbnails that open in the image viewer. At widths below 768px, the Data Science Internship is selected initially, only the selected card determines the carousel height, and navigation is manual. At wider widths, the carousel reserves room for its tallest card and supports auto-play. Reduced-motion preferences disable slide animations and start auto-play paused.
+Work experience is displayed as a vertical timeline, newest first. Each job shows its logo, position, company, dates, and details; workplace photo thumbnails open in the image viewer.
 
-An explicit Start resumes desktop auto-play even while the controls retain focus or the section is hovered. Further manual navigation restores pause-on-interaction; offscreen content, hidden pages, and the image viewer still suspend playback. Run the carousel regression tests with `node --test tests/experience-autoplay.test.cjs`.
+Projects appear as cards, two columns on wider screens and one column on narrow screens. Each title includes an Excel or Power BI logo. Arrows browse the screenshots, and clicking an image opens it in the image viewer. Without JavaScript, the full image gallery remains visible.
 
-The resume's PDF and DOCX download buttons overlay the preview's top-right corner. They use the same rounded styling and download icon as the hero button, with 44px minimum touch targets. Clicking the preview still opens the sharp original image.
+Life & Adventures uses the same photo navigation, with three cards on wider screens and one column on mobile. Photos fill a consistent frame, with individual `object-position` values where needed to keep faces visible. Location links still lead directly to their cards.
+
+On wider screens, the resume's PDF and DOCX download buttons overlay the preview's top-right corner. They use the same rounded styling and download icon as the hero button, with 44px minimum touch targets. The overlay is hidden on mobile; clicking the preview still opens the sharp original image.
 
 Section headings and selected content gently reveal once as they enter the viewport. Content remains visible without JavaScript or IntersectionObserver, and reduced-motion preferences disable the animation.
 

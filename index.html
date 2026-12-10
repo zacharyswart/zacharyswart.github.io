@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://zacharyswart.github.io/images/profile.jpg" />
   <meta name="twitter:image:alt" content="Portrait of Zachary Swart smiling outdoors in a light blue shirt." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="/assets/tailwind.css?v=5" />
+  <link rel="stylesheet" href="/assets/tailwind.css?v=9" />
   <style>
     html { scroll-behavior: smooth; scroll-padding-top: 4rem;}
     :root {--gutter: clamp(22px, 6vw, 40px);}
@@ -32,19 +32,37 @@
     #main {background: #f4faf8;}
     #main > section:not(#home):not(#about) {border-top: 1px solid #dcebe6;}
     #main > section.gutter {padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(24px, 4vw, 48px); scroll-margin-top: 16px;}
-    #main > section.gutter > .mb-8 {margin-bottom: 24px;}
+    #main > section.gutter > .mb-8, #skills h2 {margin-bottom: clamp(32px, 3vw, 40px);}
     #main > section.gutter h2, #skills h2 {font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2;}
     .scroll-reveal {animation: scroll-reveal 500ms ease-out;}
     @keyframes scroll-reveal {
       from {opacity: 0.8; transform: translateY(8px);}
       to {opacity: 1; transform: translateY(0);}
     }
+    .project-grid {display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start;}
+    .media-card {min-width: 0; overflow: hidden; border: 1px solid #dcebe6; border-radius: 16px; background: white; box-shadow: 0 1px 2px #0000000d;}
+    .media-cover:focus-visible, .media-navigation button:focus-visible {outline: 3px solid #0f766e; outline-offset: -3px;}
+    .media-frame {padding: 12px 12px 0;}
+    .media-cover {display: block; width: 100%; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 8px; background: #f4faf8; cursor: zoom-in;}
+    .media-cover img[data-viewable] {display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 250ms ease;}
+    .media-cover:hover img {transform: scale(1.03);}
+    .media-card h3 {display: flex; align-items: center; gap: 12px; padding: 16px; border-bottom: 2px solid #99c9bd; background: #f0fdfa; font-size: 1.125rem; font-weight: 600; line-height: 1.4;}
+    .media-card h3 img {flex: none; width: 36px; height: 36px; object-fit: contain;}
+    .media-navigation:not([hidden]) {display: flex; align-items: center; justify-content: center; gap: 20px; color: #0f766e;}
+    .media-navigation button {width: 44px; height: 44px; border-radius: 8px; font-size: 1.5rem; line-height: 1;}
+    .media-navigation button:hover {background: #f0fdfa;}
+    .media-position {min-width: 3em; text-align: center; font-size: 0.875rem; font-weight: 600;}
+    .media-gallery {padding: 0 12px 12px;}
+    .media-gallery[hidden] {display: none;}
+    @media (min-width: 640px) {
+      .project-grid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;}
+      .media-card h3 {min-height: calc(2.8em + 32px);}
+    }
     @media (max-width: 639px) {
-      #home a[download], #home a[href*="linkedin.com"], .resume-downloads a {padding: 8px 12px; font-size: 0.875rem;}
-      #home a[download] svg, #home a[href*="linkedin.com"] svg, .resume-downloads a svg {width: 18px; height: 18px;}
+      #home a[download], #home a[href*="linkedin.com"] {padding: 8px 12px; font-size: 0.875rem;}
+      #home a[download] svg, #home a[href*="linkedin.com"] svg {width: 18px; height: 18px;}
       #menuToggle, #lightboxClose {min-height: 44px; padding-inline: 10px;}
       #mobileNav a {padding-inline: 10px;}
-      #main .adventure-album-cover {padding: 20px 16px 16px;}
       .contact-methods {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;}
       .contact-methods > a {min-width: 0; min-height: 44px; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px; font-size: 0.875rem;}
       .contact-methods .contact-icon {width: 36px; height: 36px;}
@@ -52,44 +70,20 @@
       .contact-methods .contact-arrow {display: none;}
     }
     .adventure-albums {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start;}
-    .adventure-album {display: contents;}
-    .adventure-album-cover {grid-row: 1; width: 100%; min-width: 0; padding: 24px 20px 20px; border: 1px solid #dcebe6; border-radius: 16px; background: white; text-align: left; cursor: pointer;}
-    .adventure-album-cover:hover, .adventure-album-cover[aria-expanded="true"] {border-color: #0f766e; background: #f0fdfa;}
-    .adventure-album-cover:focus-visible {outline: 3px solid #0f766e; outline-offset: 4px;}
-    .adventure-album-stack {display: block; position: relative; aspect-ratio: 4 / 3; margin: 12px 12px 24px;}
-    .adventure-album-stack img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 6px solid white; border-radius: 8px; box-shadow: 0 4px 12px #0002; transition: transform 250ms ease;}
-    .adventure-album-stack img:nth-child(1) {transform: translate(-8px, -4px) rotate(-7deg);}
-    .adventure-album-stack img:nth-child(2) {transform: translate(8px, -4px) rotate(7deg);}
-    .adventure-album-cover:hover .adventure-album-stack img:nth-child(1) {transform: translate(-12px, -6px) rotate(-10deg);}
-    .adventure-album-cover:hover .adventure-album-stack img:nth-child(2) {transform: translate(12px, -6px) rotate(10deg);}
-    .adventure-album-title {display: block; font-size: 1.125rem; font-weight: 600;}
-    .adventure-album-caption {display: block; margin-top: 4px; font-size: 0.875rem; color: #4b5563;}
-    .adventure-album-action {display: block; margin-top: 12px; font-size: 0.875rem; font-weight: 600; color: #0f766e;}
-    .adventure-location {grid-column: 1 / -1; grid-row: 2; min-width: 0; padding: 24px; border: 1px solid #dcebe6; border-radius: 16px; background: white; scroll-margin-top: 16px;}
-    .adventure-photo-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;}
-    .adventure-photo-grid > button > div {position: relative; aspect-ratio: 1;}
-    .adventure-photo-grid img[data-viewable] {position: absolute; inset: 0; object-fit: cover;}
-    @media (min-width: 640px) {
-      .adventure-photo-grid {grid-template-columns: repeat(3, minmax(0, 1fr));}
-    }
-    @media (min-width: 1024px) {
-      .adventure-photo-grid {grid-template-columns: repeat(4, minmax(0, 1fr));}
-    }
+    .adventure-albums .media-card {scroll-margin-top: 16px;}
+    .adventure-albums .media-cover img[data-viewable], .adventure-albums .media-gallery img[data-viewable] {object-fit: cover; object-position: 50% 30%;}
+    .adventure-albums .media-cover:hover img[data-viewable], .adventure-albums .media-gallery img[data-viewable] {transform: none;}
     @media (max-width: 767px) {
       .adventure-albums {grid-template-columns: minmax(0, 1fr);}
-      .adventure-album {display: block;}
-      .adventure-album-stack {max-width: 320px; margin-left: auto; margin-right: auto;}
-      .adventure-location {margin-top: 20px; padding: 16px;}
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .adventure-album-stack img {transition: none;}
     }
     #skills {background: #dcefe9;}
     @media (min-width: 768px) {
-      .family-layout {row-gap: 16px;}
-      .family-story {align-self: end;}
+      .family-layout, .education-layout {row-gap: 16px;}
+      .family-story, .education-path {align-self: end;}
       .family-photo {grid-column: 2; grid-row: 1 / 3;}
-      .family-life {grid-column: 1; grid-row: 2; align-self: start;}
+      .family-life, .education-details {grid-column: 1; grid-row: 2; align-self: start;}
+      .education-path, .education-details {grid-column: 2;}
+      .education-photo {grid-column: 1; grid-row: 1 / 3;}
     }
     .software-viewport {overflow-x: auto;}
     .software-track, .software-list {display: flex; width: max-content;}
@@ -101,29 +95,17 @@
     .software-viewport.is-animated:hover .software-track,
     .software-viewport.is-animated:focus-within .software-track {animation-play-state: paused;}
     @keyframes software-scroll {to {transform: translateX(-50%);}}
-    #main > #experience > .mb-8 {flex: none; margin-bottom: 8px;}
-    .work-timeline-scroll {flex: none; padding: 4px 0;}
-    .work-timeline-chart {width: 100%; padding: 0 6px;}
-    .work-timeline {position: relative; height: 120px;}
-    .work-timeline-year-axis {position: absolute; top: 44px; left: 0; right: 0; height: 32px; border-top: 2px solid #99c9bd;}
-    .work-timeline-year {position: absolute; top: 10px; color: #6b7280; font-size: 0.75rem; transform: translateX(-50%);}
-    .work-timeline-year::before {position: absolute; top: -15px; left: 50%; width: 1px; height: 8px; background: #99c9bd; content: "";}
-    .work-timeline-year:first-child {transform: none;}
-    .work-timeline-year:last-child {transform: translateX(-100%);}
-    .work-timeline-row {position: absolute; top: 0; left: var(--bar-start); width: var(--bar-width); height: 44px; border: 0; border-radius: 10px; background: transparent; padding: 0; cursor: pointer;}
-    .work-timeline-row--below {top: 76px;}
-    .work-timeline-row:hover .work-timeline-bar {filter: brightness(0.9);}
-    .work-timeline-row:focus-visible {z-index: 1; outline: 3px solid #0f766e; outline-offset: 2px;}
-    .work-timeline-bar {position: absolute; top: 13px; left: 0; width: 100%; height: 18px; border: 0; border-radius: 9999px; background: #b7d9d0; opacity: 0.65; transition: background-color 800ms ease, opacity 800ms ease;}
-    .work-timeline-row[aria-selected="true"] .work-timeline-bar {opacity: 1;}
-    .work-timeline-row[aria-selected="true"] .work-timeline-bar {background: #0f766e;}
-    .work-detail[hidden] {display: none;}
+    .experience-timeline {position: relative; display: grid; gap: 24px; padding-left: 30px;}
+    .experience-timeline::before {position: absolute; top: 28px; bottom: 28px; left: 7px; width: 2px; background: #99c9bd; content: "";}
+    .work-detail {position: relative; min-width: 0;}
+    .work-detail::before {position: absolute; top: 36px; left: -30px; width: 16px; height: 16px; border: 3px solid #f4faf8; border-radius: 50%; background: #0f766e; content: "";}
     .work-card-layout {display: flow-root;}
-    .work-card-heading {grid-area: heading; display: flex; align-items: center; gap: 12px;}
+    .work-card-heading {display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 14px; border: 1px solid #dcebe6; border-radius: 12px; background: #f0fdfa;}
     .work-card-heading > img {flex: none; width: 52px; height: 52px; border-radius: 6px; object-fit: contain;}
     .work-card-heading-copy {flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;}
     .work-card-heading h3 {margin-top: 0; line-height: 1.25;}
     .work-card-company {margin-top: 0; line-height: 1.4;}
+    .work-card-dates {margin-top: 4px; color: #0f766e; font-size: 0.8125rem; font-weight: 600; line-height: 1.4;}
     .work-card-highlights {grid-area: highlights;}
     .work-card-software {grid-area: software;}
     .work-card-layout aside {grid-area: employer; float: right; width: calc((100% - 24px) * 10 / 23); margin: 0 0 20px 24px;}
@@ -134,35 +116,22 @@
     .work-card-photo:focus-visible {outline: 3px solid #0f766e; outline-offset: -3px;}
     .work-card-highlights li {line-height: 1.55;}
     @media (min-width: 768px) {
-      .work-card-heading, .work-card-gallery {width: calc((100% - 24px) * 13 / 23); margin-bottom: 20px;}
+      .work-card-gallery {width: calc((100% - 24px) * 13 / 23); margin-bottom: 20px;}
       .work-card-software {margin-bottom: 20px;}
       .work-card-software ul {display: block; margin-bottom: -8px;}
       .work-card-software li {display: inline-flex; margin: 0 8px 8px 0;}
     }
     @media (max-width: 767px) {
       .work-detail {padding: 16px;}
-      .work-card-layout {display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "photos" "software" "highlights" "employer"; gap: 16px;}
+      .work-card-layout {display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "photos" "software" "highlights" "employer"; gap: 16px;}
       .work-card-layout aside {float: none; width: auto; margin: 0;}
-      .work-card-heading {gap: 10px;}
+      .work-card-heading {gap: 10px; margin-bottom: 16px; padding: 12px;}
       .work-card-heading h3 {font-size: 1.125rem;}
       .work-card-company {margin-top: 0; font-size: 0.875rem;}
     }
-    .experience-cards {--card-peek: clamp(24px, 3vw, 36px); display: grid; align-items: start; position: relative; overflow: hidden; padding: 4px var(--card-peek);}
-    .experience-cards > .work-detail {grid-area: 1 / 1; position: relative; width: 100%; min-width: 0;}
-    .experience-heading {display: flex; align-items: center; justify-content: space-between; gap: 8px 16px;}
-    .experience-controls {display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 12px;}
     @media (max-width: 767px) {
-      .experience-controls {gap: 8px;}
-      .experience-cards {display: block;}
-      .experience-cards > .work-detail[aria-hidden="true"] {position: absolute; top: 4px; left: var(--card-peek); width: calc(100% - var(--card-peek) * 2);}
       .work-card-gallery {display: flex; gap: 8px;}
       .work-card-gallery > .work-card-photo {flex: 1; height: clamp(56px, 20vw, 96px); aspect-ratio: auto;}
-    }
-    .experience-arrow {display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #b7d9d0; border-radius: 50%; background: white; color: #115e59;}
-    .experience-arrow:hover {background: #dcefe9;}
-    .experience-playback {min-height: 44px; padding: 8px; color: #115e59; font-size: 0.875rem;}
-    @media (max-width: 640px) {
-      .work-timeline-year:nth-child(even) {display: none;}
     }
 
     /* Make all viewable images fill their containers and smoothly zoom on hover */
@@ -185,6 +154,9 @@
     #resume img[data-viewable] {height: auto; object-fit: contain; transform: none; will-change: auto;}
     .resume-preview {position: relative; max-width: 640px; margin-inline: auto; background: white;}
     .resume-downloads {position: absolute; top: 12px; right: 12px; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; max-width: calc(100% - 24px);}
+    @media (max-width: 639px) {
+      .resume-downloads {display: none;}
+    }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -314,16 +286,26 @@
       </div>
 
       <!-- Main Layout -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div class="education-layout grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div class="education-path">
+          <h3 class="text-lg font-semibold">Finding My Path</h3>
+          <p class="mt-2">
+            At BYU-Idaho, I fell in love with business principles while continuing to explore my interest in technology. Business analytics brought those two worlds together and gave me a way to use both to make an impact.
+          </p>
+        </div>
 
-        <!-- Text Content -->
-        <div class="max-w-none space-y-4">
-          <div>
-            <h3 class="text-lg font-semibold">Finding My Path</h3>
-            <p class="mt-2">
-              At BYU-Idaho, I fell in love with business principles while continuing to explore my interest in technology. Business analytics brought those two worlds together and gave me a way to use both to make an impact.
-            </p>
-          </div>
+        <div class="education-photo overflow-hidden rounded-2xl border shadow-sm">
+          <img width="800" height="533" data-full-src="/images/education/main.jpg"
+            data-viewable
+            src="/images/previews/education/main.webp?v=2"
+            alt="BYU-Idaho Campus"
+            class="cursor-zoom-in object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="education-details max-w-none space-y-4">
           <div>
             <h3 class="text-lg font-semibold">Bachelor's Degree</h3>
             <p class="mt-2">Business Analytics</p>
@@ -338,201 +320,25 @@
             </ul>
           </div>
         </div>
-
-        <!-- Main Image -->
-        <div class="overflow-hidden rounded-2xl border shadow-sm md:order-first">
-          <img width="800" height="533" data-full-src="/images/education/main.jpg"
-            data-viewable
-            src="/images/previews/education/main.webp?v=2"
-            alt="BYU-Idaho Campus"
-            class="cursor-zoom-in object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
       </div>
 
     </section>
 
     <!-- EXPERIENCE -->
     <section id="experience" class="mx-auto max-w-6xl gutter py-16 scroll-mt-24">
-      <div class="experience-heading mb-8">
+      <div class="mb-8">
         <h2 class="text-3xl sm:text-4xl font-bold">My Work Experience</h2>
-        <div class="experience-controls" role="group" aria-label="Experience card controls">
-          <button id="experience-playback" class="experience-playback" type="button" aria-pressed="false">Pause auto-play</button>
-          <button id="experience-previous" class="experience-arrow" type="button" aria-label="Previous experience">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
-          </button>
-          <button id="experience-next" class="experience-arrow" type="button" aria-label="Next experience">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
-          </button>
-        </div>
       </div>
-      <div class="work-timeline-scroll" role="region" aria-label="Work experience timeline from 2019 to 2027">
-        <div class="work-timeline-chart">
-          <div class="work-timeline">
-            <div class="work-timeline-year-axis" aria-hidden="true">
-              <span class="work-timeline-year" style="left: 0%">2019</span>
-              <span class="work-timeline-year" style="left: 12.5%">2020</span>
-              <span class="work-timeline-year" style="left: 25%">2021</span>
-              <span class="work-timeline-year" style="left: 37.5%">2022</span>
-              <span class="work-timeline-year" style="left: 50%">2023</span>
-              <span class="work-timeline-year" style="left: 62.5%">2024</span>
-              <span class="work-timeline-year" style="left: 75%">2025</span>
-              <span class="work-timeline-year" style="left: 87.5%">2026</span>
-              <span class="work-timeline-year" style="left: 100%">2027</span>
-            </div>
-          <div role="tablist" aria-label="Select a work experience" aria-orientation="horizontal">
-            <button id="experience-tab-fabricator" class="work-timeline-row" style="--bar-start: 2.083%; --bar-width: 31.25%" type="button" role="tab" aria-selected="true" aria-controls="experience-panel-fabricator" aria-label="Fabricator, March 2019 through August 2021" tabindex="0">
-              <span class="work-timeline-bar" aria-hidden="true"></span>
-            </button>
-            <button id="experience-tab-career-center" class="work-timeline-row" style="--bar-start: 75%; --bar-width: 12.5%" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-career-center" aria-label="Success Mentor, January through December 2025" tabindex="-1">
-              <span class="work-timeline-bar" aria-hidden="true"></span>
-            </button>
-            <button id="experience-tab-sql-ta" class="work-timeline-row work-timeline-row--below" style="--bar-start: 78.125%; --bar-width: 9.375%" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-sql-ta" aria-label="SQL Teaching Assistant, April through December 2025" tabindex="-1">
-              <span class="work-timeline-bar" aria-hidden="true"></span>
-            </button>
-            <button id="experience-tab-data-science" class="work-timeline-row" style="--bar-start: 87.5%; --bar-width: 12.5%" type="button" role="tab" aria-selected="false" aria-controls="experience-panel-data-science" aria-label="Data Science Intern, January 2026 through January 2027" tabindex="-1">
-              <span class="work-timeline-bar" aria-hidden="true"></span>
-            </button>
-          </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="experience-cards">
-        <article id="experience-panel-fabricator" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" role="tabpanel" aria-labelledby="experience-tab-fabricator" tabindex="0">
-          <div class="work-card-layout">
-            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Jason Swart">
-              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
-              <div class="mt-3 flex items-center gap-3">
-                <img width="400" height="400" src="/images/previews/recommendations/jason-swart.webp?v=2" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
-                <p class="text-sm font-semibold text-gray-700">Jason Swart</p>
-              </div>
-              <p class="mt-3 text-sm text-gray-500">No recommendation provided yet.</p>
-            </aside>
-            <div class="work-card-heading">
-              <img src="/images/logos/specialized-dairy-service.png" alt="" width="52" height="52" />
-              <div class="work-card-heading-copy">
-                <h3 class="mt-1 text-xl font-semibold">Fabricator</h3>
-                <p class="work-card-company mt-1 text-gray-600">Specialized Dairy Service</p>
-              </div>
-            </div>
-                <div class="work-card-gallery" role="group" aria-label="Fabrication photos">
-                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/fabrication-equipment.jpg" aria-label="Enlarge dairy equipment photo">
-                    <img data-full-src="/images/experience/fabrication-equipment.jpg" data-viewable src="/images/previews/experience/fabrication-equipment.webp?v=2" alt="Stainless-steel dairy processing equipment with pipes and a control panel" width="500" height="600" loading="lazy" decoding="async" />
-                  </button>
-                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/dairy-service-truck.jpg" aria-label="Enlarge Specialized Dairy Service truck photo">
-                    <img data-full-src="/images/experience/dairy-service-truck.jpg" data-viewable src="/images/previews/experience/dairy-service-truck.webp?v=2" alt="Specialized Dairy Service utility truck parked outside a building" width="500" height="600" loading="lazy" decoding="async" />
-                  </button>
-                </div>
-              <div class="work-card-software">
-                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
-                <ul class="mt-2 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
-                  <li class="rounded-full bg-teal-100 px-2.5 py-1">DirectSOFT</li>
-                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Inkscape</li>
-                  <li class="rounded-full bg-teal-100 px-2.5 py-1">FedEx shipping software</li>
-                  <li class="rounded-full bg-teal-100 px-2.5 py-1">UPS shipping software</li>
-                </ul>
-              </div>
-            <div class="work-card-highlights">
-              <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
-              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
-                <li>I designed and built automation components for dairy equipment, and I still help with occasional projects.</li>
-                <li>I built control panels, programmed PLCs using DirectSOFT, and used Inkscape to create control-panel drawings.</li>
-                <li>I stocked inventory and managed shipping and handling, using FedEx and UPS shipping software to send orders.</li>
-              </ul>
+      <div class="experience-timeline">
+        <article id="experience-panel-data-science" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" aria-labelledby="experience-heading-data-science">
+          <div class="work-card-heading">
+            <img src="/images/logos/church-of-jesus-christ.png" alt="" width="52" height="52" />
+            <div class="work-card-heading-copy">
+              <h3 id="experience-heading-data-science" class="mt-1 text-xl font-semibold">Data Science Intern</h3>
+              <p class="work-card-company mt-1 text-gray-600">The Church of Jesus Christ of Latter-day Saints</p>
+              <p class="work-card-dates">Jan 2026 – Jan 2027</p>
             </div>
           </div>
-        </article>
-
-        <article id="experience-panel-career-center" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" role="tabpanel" aria-labelledby="experience-tab-career-center" tabindex="0">
-          <div class="work-card-layout">
-            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Sheila Wener recommendation">
-              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
-              <div class="mt-3 flex items-center gap-3">
-                <img width="480" height="480" src="/images/previews/recommendations/sheila-wener.webp?v=2" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
-                <p class="text-sm font-semibold text-gray-700">Sheila Wener</p>
-              </div>
-              <blockquote class="mt-3 text-sm leading-relaxed text-gray-700">“When I hired Zach, I heard from multiple faculty at BYUI that they loved him and they were so glad I hired him. It is evident now why I kept hearing this from so many people, Zach has been a wonderful addition to the team. He brings a great energy and his positive, happy vibe is contagious. He is curious and he sees connections to the work done here and the technologies and skills he learns in the classroom and through his own study and applies them. He has a great work ethic and has been a strong example to his team. I am so lucky Zach found his way to my team and he will be a great asset to any organization when he graduates from BYUI.”</blockquote>
-            </aside>
-            <div class="work-card-heading">
-              <img src="/images/logos/byui.png" alt="" width="52" height="52" />
-              <div class="work-card-heading-copy">
-                <h3 class="mt-1 text-xl font-semibold">Success Mentor</h3>
-                <p class="work-card-company mt-1 text-gray-600">BYU-Idaho Career Center</p>
-              </div>
-            </div>
-                <div class="work-card-gallery" role="group" aria-label="Career Center photos">
-                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/career-center-interior.jpg" aria-label="Enlarge Career Center interior photo">
-                    <img data-full-src="/images/experience/career-center-interior.jpg" data-viewable src="/images/previews/experience/career-center-interior.webp?v=2" alt="BYU-Idaho Career Center seating and offices beneath triangular lights" width="1400" height="933" loading="lazy" decoding="async" />
-                  </button>
-                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/career-center-entrance.jpg" aria-label="Enlarge Career Center entrance photo">
-                    <img data-full-src="/images/experience/career-center-entrance.jpg" data-viewable src="/images/previews/experience/career-center-entrance.webp?v=2" alt="Entrance to the BYU-Idaho Career Center" width="640" height="480" loading="lazy" decoding="async" />
-                  </button>
-                </div>
-              <div class="work-card-software">
-                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
-                <ul class="mt-2 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
-                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
-                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
-                </ul>
-              </div>
-            <div class="work-card-highlights">
-              <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
-              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
-                <li>I helped students with their resumes, practiced interviews with them, and supported their job searches in more than 375 appointments. Those appointments received a 98% satisfaction rating.</li>
-                <li>I built a VBA tool that saved our team 45 minutes of manual review per report.</li>
-                <li>I used Qualtrics survey responses to build three Power BI dashboards so our Career Center could track student confidence and appointment outcomes.</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article id="experience-panel-sql-ta" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" role="tabpanel" aria-labelledby="experience-tab-sql-ta" tabindex="0">
-          <div class="work-card-layout">
-            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Eric Baron recommendation">
-              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
-              <div class="mt-3 flex items-center gap-3">
-                <img width="300" height="300" src="/images/previews/recommendations/eric-baron.webp?v=2" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
-                <p class="text-sm font-semibold text-gray-700">Eric Baron</p>
-              </div>
-              <blockquote class="mt-3 text-sm leading-relaxed text-gray-700">“Zach was a fantastic TA for my SQL course. He graded tough exams carefully, helped us keep the coursework up to date, filled in to teach, and always brought fresh ideas. He's reliable, proactive, and always ready to help students. Anyone would be lucky to have him in their team.”</blockquote>
-            </aside>
-            <div class="work-card-heading">
-              <img src="/images/logos/byui.png" alt="" width="52" height="52" />
-              <div class="work-card-heading-copy">
-                <h3 class="mt-1 text-xl font-semibold">SQL Teaching Assistant</h3>
-                <p class="work-card-company mt-1 text-gray-600">BYU-Idaho</p>
-              </div>
-            </div>
-                <div class="work-card-gallery" role="group" aria-label="BYU-Idaho campus photos">
-                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/byui-campus.jpg" aria-label="Enlarge BYU-Idaho campus photo">
-                    <img data-full-src="/images/experience/byui-campus.jpg" data-viewable src="/images/previews/experience/byui-campus.webp?v=2" alt="Aerial view of BYU-Idaho campus and its blue running track" width="1400" height="790" loading="lazy" decoding="async" />
-                  </button>
-                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/byui-sign.jpg" aria-label="Enlarge BYU-Idaho sign photo">
-                    <img data-full-src="/images/experience/byui-sign.jpg" data-viewable src="/images/previews/experience/byui-sign.webp?v=2" alt="BYU-Idaho campus sign surrounded by flowers" width="890" height="500" loading="lazy" decoding="async" />
-                  </button>
-                </div>
-              <div class="work-card-software">
-                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
-                <ul class="mt-2 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
-                  <li class="rounded-full bg-teal-100 px-2.5 py-1">MySQL</li>
-                  <li class="rounded-full bg-teal-100 px-2.5 py-1">ChatGPT</li>
-                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Canvas</li>
-                </ul>
-              </div>
-            <div class="work-card-highlights">
-              <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
-              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
-                <li>I worked one-on-one with more than 30 students to help them understand SQL topics like joins, CTEs, window functions, and subqueries.</li>
-                <li>I rewrote four exams and 14 assignments to make the instructions easier for students to follow and the grading more consistent.</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article id="experience-panel-data-science" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" role="tabpanel" aria-labelledby="experience-tab-data-science" tabindex="0">
           <div class="work-card-layout">
             <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Erick Hanks">
               <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
@@ -542,13 +348,6 @@
               </div>
               <p class="mt-3 text-sm text-gray-500">No recommendation provided yet.</p>
             </aside>
-            <div class="work-card-heading">
-              <img src="/images/logos/church-of-jesus-christ.png" alt="" width="52" height="52" />
-              <div class="work-card-heading-copy">
-                <h3 class="mt-1 text-xl font-semibold">Data Science Intern</h3>
-                <p class="work-card-company mt-1 text-gray-600">The Church of Jesus Christ of Latter-day Saints</p>
-              </div>
-            </div>
             <div class="work-card-gallery" role="group" aria-label="Salt Lake City photos">
               <button type="button" class="work-card-photo" data-fullsrc="/images/experience/slc-office.jpg" aria-label="Enlarge Salt Lake City office building photo">
                 <img data-full-src="/images/experience/slc-office.jpg" data-viewable src="/images/previews/experience/slc-office.webp?v=2" alt="Church Office Building and surrounding streets in Salt Lake City" width="1024" height="768" loading="lazy" decoding="async" />
@@ -577,6 +376,140 @@
                 <li>I built a ticketing system with Power Automate and SharePoint Lists so our team could track requests more easily. I also set up automated emails that turned Power BI query results into Excel files and sent them out.</li>
                 <li>I used Power BI parameters to bring our Area, Regional, and FM Group perspectives into one report, so people could switch views without opening separate reports.</li>
                 <li>I taught myself the basics of Databricks and used SQL to create and update tables for our semantic model.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article id="experience-panel-sql-ta" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" aria-labelledby="experience-heading-sql-ta">
+          <div class="work-card-heading">
+            <img src="/images/logos/byui.png" alt="" width="52" height="52" />
+            <div class="work-card-heading-copy">
+              <h3 id="experience-heading-sql-ta" class="mt-1 text-xl font-semibold">SQL Teaching Assistant</h3>
+              <p class="work-card-company mt-1 text-gray-600">BYU-Idaho</p>
+              <p class="work-card-dates">Apr 2025 – Dec 2025</p>
+            </div>
+          </div>
+          <div class="work-card-layout">
+            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Eric Baron recommendation">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img width="300" height="300" src="/images/previews/recommendations/eric-baron.webp?v=2" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-700">Eric Baron</p>
+              </div>
+              <blockquote class="mt-3 text-sm leading-relaxed text-gray-700">“Zach was a fantastic TA for my SQL course. He graded tough exams carefully, helped us keep the coursework up to date, filled in to teach, and always brought fresh ideas. He's reliable, proactive, and always ready to help students. Anyone would be lucky to have him in their team.”</blockquote>
+            </aside>
+                <div class="work-card-gallery" role="group" aria-label="BYU-Idaho campus photos">
+                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/byui-campus.jpg" aria-label="Enlarge BYU-Idaho campus photo">
+                    <img data-full-src="/images/experience/byui-campus.jpg" data-viewable src="/images/previews/experience/byui-campus.webp?v=2" alt="Aerial view of BYU-Idaho campus and its blue running track" width="1400" height="790" loading="lazy" decoding="async" />
+                  </button>
+                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/byui-sign.jpg" aria-label="Enlarge BYU-Idaho sign photo">
+                    <img data-full-src="/images/experience/byui-sign.jpg" data-viewable src="/images/previews/experience/byui-sign.webp?v=2" alt="BYU-Idaho campus sign surrounded by flowers" width="890" height="500" loading="lazy" decoding="async" />
+                  </button>
+                </div>
+              <div class="work-card-software">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
+                <ul class="mt-2 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">MySQL</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">ChatGPT</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Canvas</li>
+                </ul>
+              </div>
+            <div class="work-card-highlights">
+              <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
+              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
+                <li>I worked one-on-one with more than 30 students to help them understand SQL topics like joins, CTEs, window functions, and subqueries.</li>
+                <li>I rewrote four exams and 14 assignments to make the instructions easier for students to follow and the grading more consistent.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article id="experience-panel-career-center" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" aria-labelledby="experience-heading-career-center">
+          <div class="work-card-heading">
+            <img src="/images/logos/byui.png" alt="" width="52" height="52" />
+            <div class="work-card-heading-copy">
+              <h3 id="experience-heading-career-center" class="mt-1 text-xl font-semibold">Success Mentor</h3>
+              <p class="work-card-company mt-1 text-gray-600">BYU-Idaho Career Center</p>
+              <p class="work-card-dates">Jan 2025 – Dec 2025</p>
+            </div>
+          </div>
+          <div class="work-card-layout">
+            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Sheila Wener recommendation">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img width="480" height="480" src="/images/previews/recommendations/sheila-wener.webp?v=2" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-700">Sheila Wener</p>
+              </div>
+              <blockquote class="mt-3 text-sm leading-relaxed text-gray-700">“When I hired Zach, I heard from multiple faculty at BYUI that they loved him and they were so glad I hired him. It is evident now why I kept hearing this from so many people, Zach has been a wonderful addition to the team. He brings a great energy and his positive, happy vibe is contagious. He is curious and he sees connections to the work done here and the technologies and skills he learns in the classroom and through his own study and applies them. He has a great work ethic and has been a strong example to his team. I am so lucky Zach found his way to my team and he will be a great asset to any organization when he graduates from BYUI.”</blockquote>
+            </aside>
+                <div class="work-card-gallery" role="group" aria-label="Career Center photos">
+                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/career-center-interior.jpg" aria-label="Enlarge Career Center interior photo">
+                    <img data-full-src="/images/experience/career-center-interior.jpg" data-viewable src="/images/previews/experience/career-center-interior.webp?v=2" alt="BYU-Idaho Career Center seating and offices beneath triangular lights" width="1400" height="933" loading="lazy" decoding="async" />
+                  </button>
+                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/career-center-entrance.jpg" aria-label="Enlarge Career Center entrance photo">
+                    <img data-full-src="/images/experience/career-center-entrance.jpg" data-viewable src="/images/previews/experience/career-center-entrance.webp?v=2" alt="Entrance to the BYU-Idaho Career Center" width="640" height="480" loading="lazy" decoding="async" />
+                  </button>
+                </div>
+              <div class="work-card-software">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
+                <ul class="mt-2 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Power BI</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
+                </ul>
+              </div>
+            <div class="work-card-highlights">
+              <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
+              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
+                <li>I helped students with their resumes, practiced interviews with them, and supported their job searches in more than 375 appointments. Those appointments received a 98% satisfaction rating.</li>
+                <li>I built a VBA tool that saved our team 45 minutes of manual review per report.</li>
+                <li>I used Qualtrics survey responses to build three Power BI dashboards so our Career Center could track student confidence and appointment outcomes.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article id="experience-panel-fabricator" class="work-detail rounded-2xl border bg-white p-5 shadow-sm" aria-labelledby="experience-heading-fabricator">
+          <div class="work-card-heading">
+            <img src="/images/logos/specialized-dairy-service.png" alt="" width="52" height="52" />
+            <div class="work-card-heading-copy">
+              <h3 id="experience-heading-fabricator" class="mt-1 text-xl font-semibold">Fabricator</h3>
+              <p class="work-card-company mt-1 text-gray-600">Specialized Dairy Service</p>
+              <p class="work-card-dates">Mar 2019 – Aug 2021</p>
+            </div>
+          </div>
+          <div class="work-card-layout">
+            <aside class="rounded-xl border bg-gray-50 p-4" aria-label="Employer Jason Swart">
+              <p class="text-xs font-medium uppercase tracking-wide text-gray-500">Employer</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img width="400" height="400" src="/images/previews/recommendations/jason-swart.webp?v=2" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
+                <p class="text-sm font-semibold text-gray-700">Jason Swart</p>
+              </div>
+              <p class="mt-3 text-sm text-gray-500">No recommendation provided yet.</p>
+            </aside>
+                <div class="work-card-gallery" role="group" aria-label="Fabrication photos">
+                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/fabrication-equipment.jpg" aria-label="Enlarge dairy equipment photo">
+                    <img data-full-src="/images/experience/fabrication-equipment.jpg" data-viewable src="/images/previews/experience/fabrication-equipment.webp?v=2" alt="Stainless-steel dairy processing equipment with pipes and a control panel" width="500" height="600" loading="lazy" decoding="async" />
+                  </button>
+                  <button type="button" class="work-card-photo" data-fullsrc="/images/experience/dairy-service-truck.jpg" aria-label="Enlarge Specialized Dairy Service truck photo">
+                    <img data-full-src="/images/experience/dairy-service-truck.jpg" data-viewable src="/images/previews/experience/dairy-service-truck.webp?v=2" alt="Specialized Dairy Service utility truck parked outside a building" width="500" height="600" loading="lazy" decoding="async" />
+                  </button>
+                </div>
+              <div class="work-card-software">
+                <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Software</h4>
+                <ul class="mt-2 flex flex-wrap gap-2 text-xs font-medium text-teal-900">
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">DirectSOFT</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">Inkscape</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">FedEx shipping software</li>
+                  <li class="rounded-full bg-teal-100 px-2.5 py-1">UPS shipping software</li>
+                </ul>
+              </div>
+            <div class="work-card-highlights">
+              <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
+              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
+                <li>I designed and built automation components for dairy equipment, and I still help with occasional projects.</li>
+                <li>I built control panels, programmed PLCs using DirectSOFT, and used Inkscape to create control-panel drawings.</li>
+                <li>I stocked inventory and managed shipping and handling, using FedEx and UPS shipping software to send orders.</li>
               </ul>
             </div>
           </div>
@@ -650,188 +583,131 @@
         <h2 class="text-3xl sm:text-4xl font-bold">My Projects</h2>
       </div>
 
-      <!-- EXCEL PROJECT #1 -->
-      <article data-category="excel" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white mb-10">
-
-        <div class="flex items-baseline justify-between">
-          <h3 class="text-lg sm:text-xl font-semibold">Excel — Investment Tracker Dashboard</h3>
-        </div>
-
-        <!-- Description -->
-        <p class="mt-3 text-gray-700 text-sm leading-relaxed">
-          For my BA215 Spreadsheet Analysis final project, I built an Excel dashboard to explore potential
-          investment growth from a starting balance and an assumed weekly gain. Using formulas, tables,
-          charts, and an update macro, the tool compares projected growth with recorded balances and gains.
-        </p>
-
-        <!-- Image Grid -->
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-
-          <!-- Image 1 -->
-          <button class="group w-full" data-fullsrc="/images/projects/excel/project-1/1.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1357" height="893" data-full-src="/images/projects/excel/project-1/1.jpg" data-viewable src="/images/previews/projects/excel/project-1/1.webp?v=2" alt="Investment dashboard showing growth projections and portfolio performance"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
+      <div class="project-grid">
+        <article class="media-card">
+          <h3><img src="/images/previews/logos/excel.webp?v=2" width="36" height="36" alt="Excel" /><span>Investment Tracker Dashboard</span></h3>
+          <div class="media-frame">
+            <button type="button" class="media-cover" data-fullsrc="/images/projects/excel/project-1/1.jpg" aria-label="Enlarge Investment dashboard showing growth projections and portfolio performance">
+              <img data-full-src="/images/projects/excel/project-1/1.jpg" src="/images/previews/projects/excel/project-1/1.webp?v=2" width="1357" height="893" alt="Investment dashboard showing growth projections and portfolio performance" data-viewable loading="lazy" decoding="async" />
+            </button>
+            <div class="media-navigation" hidden>
+              <button type="button" class="media-previous" aria-label="Previous screenshot">&#8592;</button>
+              <span class="media-position" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="media-next" aria-label="Next screenshot">&#8594;</button>
             </div>
-          </button>
+          </div>
+          <div class="media-gallery mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button class="group w-full" data-fullsrc="/images/projects/excel/project-1/2.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1263" height="910" data-full-src="/images/projects/excel/project-1/2.jpg" data-viewable src="/images/previews/projects/excel/project-1/2.webp?v=2" alt="Portfolio summary comparing weekly balances, targets, and gains"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+            <button class="group w-full" data-fullsrc="/images/projects/excel/project-1/3.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1919" height="1033" data-full-src="/images/projects/excel/project-1/3.jpg" data-viewable src="/images/previews/projects/excel/project-1/3.webp?v=2" alt="Spreadsheet of weekly dates and investment growth projections"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </div>
+        </article>
 
-          <!-- Image 2 -->
-          <button class="group w-full" data-fullsrc="/images/projects/excel/project-1/2.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1263" height="910" data-full-src="/images/projects/excel/project-1/2.jpg" data-viewable src="/images/previews/projects/excel/project-1/2.webp?v=2" alt="Portfolio summary comparing weekly balances, targets, and gains"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
+        <article class="media-card">
+          <h3><img src="/images/previews/logos/excel.webp?v=2" width="36" height="36" alt="Excel" /><span>Theater Survey Analysis</span></h3>
+          <div class="media-frame">
+            <button type="button" class="media-cover" data-fullsrc="/images/projects/excel/project-2/1.jpg" aria-label="Enlarge Theater survey ratings dashboard showing responses by score">
+              <img data-full-src="/images/projects/excel/project-2/1.jpg" src="/images/previews/projects/excel/project-2/1.webp?v=2" width="1581" height="1030" alt="Theater survey ratings dashboard showing responses by score" data-viewable loading="lazy" decoding="async" />
+            </button>
+            <div class="media-navigation" hidden>
+              <button type="button" class="media-previous" aria-label="Previous screenshot">&#8592;</button>
+              <span class="media-position" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="media-next" aria-label="Next screenshot">&#8594;</button>
             </div>
-          </button>
+          </div>
+          <div class="media-gallery mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button class="group w-full" data-fullsrc="/images/projects/excel/project-2/2.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1776" height="1032" data-full-src="/images/projects/excel/project-2/2.jpg" data-viewable src="/images/previews/projects/excel/project-2/2.webp?v=2" alt="Theater attendance dashboard showing visit frequency and reasons for attending"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+            <button class="group w-full" data-fullsrc="/images/projects/excel/project-2/3.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1778" height="1032" data-full-src="/images/projects/excel/project-2/3.jpg" data-viewable src="/images/previews/projects/excel/project-2/3.webp?v=2" alt="Theater survey dashboard comparing sources of marketing awareness"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+            <button class="group w-full" data-fullsrc="/images/projects/excel/project-2/4.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1792" height="1031" data-full-src="/images/projects/excel/project-2/4.jpg" data-viewable src="/images/previews/projects/excel/project-2/4.webp?v=2" alt="Theater survey dashboard showing ticket purchase methods and expected prices"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+            <button class="group w-full" data-fullsrc="/images/projects/excel/project-2/5.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1685" height="1033" data-full-src="/images/projects/excel/project-2/5.jpg" data-viewable src="/images/previews/projects/excel/project-2/5.webp?v=2" alt="Theater survey dashboard comparing experience and satisfaction ratings"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </div>
+        </article>
 
-          <!-- Image 3 -->
-          <button class="group w-full" data-fullsrc="/images/projects/excel/project-1/3.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1919" height="1033" data-full-src="/images/projects/excel/project-1/3.jpg" data-viewable src="/images/previews/projects/excel/project-1/3.webp?v=2" alt="Spreadsheet of weekly dates and investment growth projections"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
+        <article class="media-card">
+          <h3><img src="/images/logos/powerbi.svg" width="36" height="36" alt="Power BI" /><span>Adventure Works Merger Analysis</span></h3>
+          <div class="media-frame">
+            <button type="button" class="media-cover" data-fullsrc="/images/projects/powerbi/project-1/1.jpg" aria-label="Enlarge Adventure Works report summarizing a merger recommendation">
+              <img data-full-src="/images/projects/powerbi/project-1/1.jpg" src="/images/previews/projects/powerbi/project-1/1.webp?v=2" width="1510" height="896" alt="Adventure Works report summarizing a merger recommendation" data-viewable loading="lazy" decoding="async" />
+            </button>
+            <div class="media-navigation" hidden>
+              <button type="button" class="media-previous" aria-label="Previous screenshot">&#8592;</button>
+              <span class="media-position" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="media-next" aria-label="Next screenshot">&#8594;</button>
             </div>
-          </button>
+          </div>
+          <div class="media-gallery mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-1/2.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1517" height="892" data-full-src="/images/projects/powerbi/project-1/2.jpg" data-viewable src="/images/previews/projects/powerbi/project-1/2.webp?v=2" alt="Adventure Works customer analysis showing sales by age, gender, and category"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+            <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-1/3.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1515" height="893" data-full-src="/images/projects/powerbi/project-1/3.jpg" data-viewable src="/images/previews/projects/powerbi/project-1/3.webp?v=2" alt="Adventure Works margin analysis comparing product categories and trends"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </div>
+        </article>
 
-        </div>
-      </article>
-
-      <!-- EXCEL PROJECT #2 -->
-      <article data-category="excel" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white mb-10">
-
-        <div class="flex items-baseline justify-between">
-          <h3 class="text-lg sm:text-xl font-semibold">Excel — Theater Survey Analysis</h3>
-        </div>
-
-        <!-- Description -->
-        <p class="mt-3 text-gray-700 text-sm leading-relaxed">
-          For a BA215 Spreadsheet Analysis project, I built an Excel dashboard to help a theater company
-          understand its survey results and identify areas of customer dissatisfaction. Tables, charts,
-          and demographic filters organize feedback on ratings, attendance, marketing, ticket purchases,
-          and the theater experience for comparison.
-        </p>
-
-        <!-- Image Grid -->
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-
-          <!-- Image 1 -->
-          <button class="group w-full" data-fullsrc="/images/projects/excel/project-2/1.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1581" height="1030" data-full-src="/images/projects/excel/project-2/1.jpg" data-viewable src="/images/previews/projects/excel/project-2/1.webp?v=2" alt="Theater survey ratings dashboard showing responses by score"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
+        <article class="media-card">
+          <h3><img src="/images/logos/powerbi.svg" width="36" height="36" alt="Power BI" /><span>Survey Research</span></h3>
+          <div class="media-frame">
+            <button type="button" class="media-cover" data-fullsrc="/images/projects/powerbi/project-2/1.jpg" aria-label="Enlarge Career Center survey dashboard showing mentor ratings and student feedback">
+              <img data-full-src="/images/projects/powerbi/project-2/1.jpg" src="/images/previews/projects/powerbi/project-2/1.webp?v=2" width="1518" height="855" alt="Career Center survey dashboard showing mentor ratings and student feedback" data-viewable loading="lazy" decoding="async" />
+            </button>
+            <div class="media-navigation" hidden>
+              <button type="button" class="media-previous" aria-label="Previous screenshot">&#8592;</button>
+              <span class="media-position" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="media-next" aria-label="Next screenshot">&#8594;</button>
             </div>
-          </button>
-
-          <!-- Image 2 -->
-          <button class="group w-full" data-fullsrc="/images/projects/excel/project-2/2.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1776" height="1032" data-full-src="/images/projects/excel/project-2/2.jpg" data-viewable src="/images/previews/projects/excel/project-2/2.webp?v=2" alt="Theater attendance dashboard showing visit frequency and reasons for attending"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-          <!-- Image 3 -->
-          <button class="group w-full" data-fullsrc="/images/projects/excel/project-2/3.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1778" height="1032" data-full-src="/images/projects/excel/project-2/3.jpg" data-viewable src="/images/previews/projects/excel/project-2/3.webp?v=2" alt="Theater survey dashboard comparing sources of marketing awareness"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-          <!-- Image 4 -->
-          <button class="group w-full" data-fullsrc="/images/projects/excel/project-2/4.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1792" height="1031" data-full-src="/images/projects/excel/project-2/4.jpg" data-viewable src="/images/previews/projects/excel/project-2/4.webp?v=2" alt="Theater survey dashboard showing ticket purchase methods and expected prices"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-          <!-- Image 5 -->
-          <button class="group w-full" data-fullsrc="/images/projects/excel/project-2/5.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1685" height="1033" data-full-src="/images/projects/excel/project-2/5.jpg" data-viewable src="/images/previews/projects/excel/project-2/5.webp?v=2" alt="Theater survey dashboard comparing experience and satisfaction ratings"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-        </div>
-      </article>
-
-      <!-- POWER BI PROJECT #1-->
-      <article data-category="powerbi" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white mb-10">
-
-        <div class="flex items-baseline justify-between">
-          <h3 class="text-lg sm:text-xl font-semibold">Power BI — Adventure Works Merger Analysis</h3>
-        </div>
-
-        <p class="mt-3 text-gray-700 text-sm leading-relaxed">
-          For my BA300 Business Analytics class, I built a Power BI report using Adventure Works data
-          to evaluate a potential business merger. I designed interactive visuals that compare customer
-          sales and profit margins, then summarized the findings in a merger recommendation.
-        </p>
-
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-
-          <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-1/1.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1510" height="896" data-full-src="/images/projects/powerbi/project-1/1.jpg" data-viewable src="/images/previews/projects/powerbi/project-1/1.webp?v=2" alt="Adventure Works report summarizing a merger recommendation"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-          <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-1/2.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1517" height="892" data-full-src="/images/projects/powerbi/project-1/2.jpg" data-viewable src="/images/previews/projects/powerbi/project-1/2.webp?v=2" alt="Adventure Works customer analysis showing sales by age, gender, and category"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-          <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-1/3.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1515" height="893" data-full-src="/images/projects/powerbi/project-1/3.jpg" data-viewable src="/images/previews/projects/powerbi/project-1/3.webp?v=2" alt="Adventure Works margin analysis comparing product categories and trends"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-        </div>
-      </article>
-
-      <!-- POWER BI PROJECT #2-->
-      <article data-category="powerbi" class="rounded-2xl border p-4 sm:p-6 shadow-sm bg-white mb-10">
-
-        <div class="flex items-baseline justify-between">
-          <h3 class="text-lg sm:text-xl font-semibold">Power BI — Survey Research</h3>
-        </div>
-
-        <p class="mt-3 text-gray-700 text-sm leading-relaxed">
-          At the BYU-Idaho Career Center, I designed a student feedback survey and built three Power BI
-          dashboards to explore the responses. The reports bring together mentor performance, useful
-          resources, appointment feedback, and confidence before and after career certificates.
-        </p>
-
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-
-          <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-2/1.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1518" height="855" data-full-src="/images/projects/powerbi/project-2/1.jpg" data-viewable src="/images/previews/projects/powerbi/project-2/1.webp?v=2" alt="Career Center survey dashboard showing mentor ratings and student feedback"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-          <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-2/2.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1516" height="852" data-full-src="/images/projects/powerbi/project-2/2.jpg" data-viewable src="/images/previews/projects/powerbi/project-2/2.webp?v=2" alt="Career Center dashboard comparing appointment feedback and helpful resources"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-          <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-2/3.jpg">
-            <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
-              <img width="1517" height="852" data-full-src="/images/projects/powerbi/project-2/3.jpg" data-viewable src="/images/previews/projects/powerbi/project-2/3.webp?v=2" alt="Career Center dashboard showing changes in student confidence and useful resources"
-                  class="object-cover cursor-zoom-in transition group-hover:scale-105">
-            </div>
-          </button>
-
-        </div>
-      </article>
+          </div>
+          <div class="media-gallery mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-2/2.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1516" height="852" data-full-src="/images/projects/powerbi/project-2/2.jpg" data-viewable src="/images/previews/projects/powerbi/project-2/2.webp?v=2" alt="Career Center dashboard comparing appointment feedback and helpful resources"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+            <button class="group w-full" data-fullsrc="/images/projects/powerbi/project-2/3.jpg">
+              <div class="relative aspect-video overflow-hidden rounded-xl border shadow-sm">
+                <img width="1517" height="852" data-full-src="/images/projects/powerbi/project-2/3.jpg" data-viewable src="/images/previews/projects/powerbi/project-2/3.webp?v=2" alt="Career Center dashboard showing changes in student confidence and useful resources"
+                    class="object-cover cursor-zoom-in transition group-hover:scale-105" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </div>
+        </article>
+      </div>
 
     </section>
 
@@ -843,23 +719,20 @@
           A few places I've lived and explored, and some favorite memories along the way.
         </p>
       </div>
-    <div class="adventure-albums">
-    <div class="adventure-album">
-      <button type="button" class="adventure-album-cover" aria-expanded="true" aria-controls="mission">
-        <span class="adventure-album-stack" aria-hidden="true">
-          <img width="4000" height="1800" src="/images/previews/mission/1.webp?v=2" alt="" loading="lazy" decoding="async" />
-          <img width="1512" height="1507" src="/images/previews/mission/3.webp?v=2" alt="" loading="lazy" decoding="async" />
-          <img width="1920" height="1280" src="/images/previews/mission/main.webp?v=2" alt="" loading="lazy" decoding="async" />
-        </span>
-        <span class="adventure-album-title">Colorado Springs, CO</span>
-        <span class="adventure-album-caption">8 photos</span>
-        <span class="adventure-album-action">Close album</span>
-      </button>
-    <section id="mission" class="adventure-location" aria-labelledby="mission-heading">
-      <div class="mb-8">
-        <h3 id="mission-heading" class="text-xl font-semibold">Colorado Springs, CO</h3>
-      </div>
-      <div id="mission-gallery" class="adventure-photo-grid">
+      <div class="adventure-albums">
+        <article class="media-card" id="mission">
+          <h3>Colorado Springs, CO</h3>
+          <div class="media-frame">
+            <button type="button" class="media-cover" data-fullsrc="/images/mission/main.jpg" aria-label="Enlarge Red rock formations near Colorado Springs at sunset">
+              <img width="1920" height="1280" data-full-src="/images/mission/main.jpg" data-viewable src="/images/previews/mission/main.webp?v=2" alt="Red rock formations near Colorado Springs at sunset" loading="lazy" decoding="async" />
+            </button>
+            <div class="media-navigation" hidden>
+              <button type="button" class="media-previous" aria-label="Previous photo">&#8592;</button>
+              <span class="media-position" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="media-next" aria-label="Next photo">&#8594;</button>
+            </div>
+          </div>
+          <div class="media-gallery mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button class="group w-full" data-fullsrc="/images/mission/1.jpg" aria-label="Open sunset portrait">
               <div class="aspect-video w-full overflow-hidden rounded-xl border shadow-sm">
                 <img width="4000" height="1800" data-full-src="/images/mission/1.jpg" data-viewable src="/images/previews/mission/1.webp?v=2" alt="Portrait outdoors at sunset" class="cursor-zoom-in transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
@@ -882,7 +755,7 @@
             </button>
             <button class="group w-full" data-fullsrc="/images/mission/5.jpg" aria-label="Open airport photo">
               <div class="aspect-video w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="1920" height="1644" data-full-src="/images/mission/5.jpg" data-viewable src="/images/previews/mission/5.webp?v=2" alt="Two missionaries posing inside an airport terminal" class="cursor-zoom-in transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+                <img width="1920" height="1644" data-full-src="/images/mission/5.jpg" data-viewable src="/images/previews/mission/5.webp?v=2" alt="Two missionaries posing inside an airport terminal" style="object-position: 50% 20%" class="cursor-zoom-in transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
               </div>
             </button>
             <button class="group w-full" data-fullsrc="/images/mission/6.jpg" aria-label="Open outdoor portrait">
@@ -897,34 +770,25 @@
             </button>
             <button class="group w-full" data-fullsrc="/images/mission/9.jpg" aria-label="Open group photo at sunset">
               <div class="aspect-video w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="1440" height="1920" data-full-src="/images/mission/9.jpg" data-viewable src="/images/previews/mission/9.webp?v=2" alt="Mission companions posing together at sunset" class="cursor-zoom-in transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+                <img width="1440" height="1920" data-full-src="/images/mission/9.jpg" data-viewable src="/images/previews/mission/9.webp?v=2" alt="Mission companions posing together at sunset" style="object-position: 50% 35%" class="cursor-zoom-in transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
               </div>
             </button>
-      </div>
-    </section>
+          </div>
+        </article>
 
-    </div>
-
-    <!-- ZION TRIP -->
-    <div class="adventure-album">
-      <button type="button" class="adventure-album-cover" aria-expanded="true" aria-controls="zion">
-        <span class="adventure-album-stack" aria-hidden="true">
-          <img width="1920" height="1273" src="/images/previews/zion/1.webp?v=2" alt="" loading="lazy" decoding="async" />
-          <img width="1920" height="1813" src="/images/previews/zion/2.webp?v=2" alt="" loading="lazy" decoding="async" />
-          <img width="1200" height="800" src="/images/previews/zion/main.webp?v=2" alt="" loading="lazy" decoding="async" />
-        </span>
-        <span class="adventure-album-title">Zion National Park</span>
-        <span class="adventure-album-caption">8 photos</span>
-        <span class="adventure-album-action">Close album</span>
-      </button>
-    <section id="zion" class="adventure-location" aria-labelledby="zion-heading">
-      <div class="mb-8">
-        <h3 id="zion-heading" class="text-xl font-semibold">Zion National Park</h3>
-      </div>
-
-      <div class="adventure-photo-grid">
-
-            <!-- Photo 1 -->
+        <article class="media-card" id="zion">
+          <h3>Zion National Park</h3>
+          <div class="media-frame">
+            <button type="button" class="media-cover" data-fullsrc="/images/zion/main.jpg" aria-label="Enlarge View over Zion canyon and cliffs">
+              <img width="1200" height="800" data-full-src="/images/zion/main.jpg" data-viewable src="/images/previews/zion/main.webp?v=2" alt="View over Zion canyon and cliffs" loading="lazy" decoding="async" />
+            </button>
+            <div class="media-navigation" hidden>
+              <button type="button" class="media-previous" aria-label="Previous photo">&#8592;</button>
+              <span class="media-position" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="media-next" aria-label="Next photo">&#8594;</button>
+            </div>
+          </div>
+          <div class="media-gallery mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button class="group w-full" data-fullsrc="/images/zion/1.jpg" aria-label="Open canyon stream photo">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
                 <img width="1920" height="1273" data-full-src="/images/zion/1.jpg" data-viewable src="/images/previews/zion/1.webp?v=2" alt="Hiker standing in a stream beneath canyon walls"
@@ -932,17 +796,13 @@
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 2 -->
             <button class="group w-full" data-fullsrc="/images/zion/2.jpg" aria-label="Open hiking group selfie">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="1920" height="1813" data-full-src="/images/zion/2.jpg" data-viewable src="/images/previews/zion/2.webp?v=2" alt="Selfie with hikers on a canyon trail"
+                <img width="1920" height="1813" data-full-src="/images/zion/2.jpg" data-viewable src="/images/previews/zion/2.webp?v=2" alt="Selfie with hikers on a canyon trail" style="object-position: 50% 60%"
                   class="cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 3 -->
             <button class="group w-full" data-fullsrc="/images/zion/3.jpg" aria-label="Open group photo in the canyon">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
                 <img width="1920" height="1256" data-full-src="/images/zion/3.jpg" data-viewable src="/images/previews/zion/3.webp?v=2" alt="Three hikers standing together in a shaded canyon stream"
@@ -950,44 +810,34 @@
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 4 -->
             <button class="group w-full" data-fullsrc="/images/zion/4.jpg" aria-label="Open canyon trail selfie">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="1920" height="1582" data-full-src="/images/zion/4.jpg" data-viewable src="/images/previews/zion/4.webp?v=2" alt="Selfie with hikers on a rocky canyon trail"
+                <img width="1920" height="1582" data-full-src="/images/zion/4.jpg" data-viewable src="/images/previews/zion/4.webp?v=2" alt="Selfie with hikers on a rocky canyon trail" style="object-position: 50% 50%"
                   class="cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 5 -->
             <button class="group w-full" data-fullsrc="/images/zion/5.jpg" aria-label="Open portrait in Zion Canyon">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="1907" height="1920" data-full-src="/images/zion/5.jpg" data-viewable src="/images/previews/zion/5.webp?v=2" alt="Hiker standing beneath the red cliffs of Zion Canyon"
+                <img width="1907" height="1920" data-full-src="/images/zion/5.jpg" data-viewable src="/images/previews/zion/5.webp?v=2" alt="Hiker standing beneath the red cliffs of Zion Canyon" style="object-position: 50% 20%"
                   class="cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 6 -->
             <button class="group w-full" data-fullsrc="/images/zion/6.jpg" aria-label="Open overlook photo">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="1440" height="1920" data-full-src="/images/zion/6.jpg" data-viewable src="/images/previews/zion/6.webp?v=2" alt="Hikers standing on a rocky overlook above the canyon"
+                <img width="1440" height="1920" data-full-src="/images/zion/6.jpg" data-viewable src="/images/previews/zion/6.webp?v=2" alt="Hikers standing on a rocky overlook above the canyon" style="object-position: 50% 15%"
                   class="cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 7 -->
             <button class="group w-full" data-fullsrc="/images/zion/7.jpg" aria-label="Open canyon selfie">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="1797" height="1920" data-full-src="/images/zion/7.jpg" data-viewable src="/images/previews/zion/7.webp?v=2" alt="Selfie with a companion on a narrow canyon trail"
+                <img width="1797" height="1920" data-full-src="/images/zion/7.jpg" data-viewable src="/images/previews/zion/7.webp?v=2" alt="Selfie with a companion on a narrow canyon trail" style="object-position: 50% 40%"
                   class="cursor-zoom-in object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 8 -->
             <button class="group w-full" data-fullsrc="/images/zion/8.jpg" aria-label="Open canyon overlook photo">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
                 <img width="1920" height="1795" data-full-src="/images/zion/8.jpg" data-viewable src="/images/previews/zion/8.webp?v=2" alt="Hiker looking out over a red rock canyon from a cliff edge"
@@ -995,50 +845,36 @@
                   loading="lazy" decoding="async" />
               </div>
             </button>
+          </div>
+        </article>
 
-      </div>
-    </section>
-
-    </div>
-
-    <!-- SALT LAKE CITY -->
-    <div class="adventure-album">
-      <button type="button" class="adventure-album-cover" aria-expanded="true" aria-controls="slc">
-        <span class="adventure-album-stack" aria-hidden="true">
-          <img width="1064" height="786" src="/images/previews/slc/1.webp?v=2" alt="" loading="lazy" decoding="async" />
-          <img width="2308" height="2016" src="/images/previews/slc/2.webp?v=2" alt="" loading="lazy" decoding="async" />
-          <img width="596" height="335" src="/images/previews/slc/main.webp?v=2" alt="" loading="lazy" decoding="async" />
-        </span>
-        <span class="adventure-album-title">Salt Lake City, UT</span>
-        <span class="adventure-album-caption">4 photos</span>
-        <span class="adventure-album-action">Close album</span>
-      </button>
-    <section id="slc" class="adventure-location" aria-labelledby="slc-heading">
-      <div class="mb-8">
-        <h3 id="slc-heading" class="text-xl font-semibold">Salt Lake City, UT</h3>
-      </div>
-
-      <div class="adventure-photo-grid">
-
-            <!-- Photo 1 -->
+        <article class="media-card" id="slc">
+          <h3>Salt Lake City, UT</h3>
+          <div class="media-frame">
+            <button type="button" class="media-cover" data-fullsrc="/images/slc/main.jpg" aria-label="Enlarge Salt Lake City skyline with mountains in the background">
+              <img width="596" height="335" data-full-src="/images/slc/main.jpg" data-viewable src="/images/previews/slc/main.webp?v=2" alt="Salt Lake City skyline with mountains in the background" loading="lazy" decoding="async" />
+            </button>
+            <div class="media-navigation" hidden>
+              <button type="button" class="media-previous" aria-label="Previous photo">&#8592;</button>
+              <span class="media-position" aria-live="polite" aria-atomic="true"></span>
+              <button type="button" class="media-next" aria-label="Next photo">&#8594;</button>
+            </div>
+          </div>
+          <div class="media-gallery mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button class="group w-full" data-fullsrc="/images/slc/1.jpg" aria-label="Open Great Salt Lake sunset photo">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="1064" height="786" data-full-src="/images/slc/1.jpg" data-viewable src="/images/previews/slc/1.webp?v=2" alt="Person at the Great Salt Lake at sunset"
+                <img width="1064" height="786" data-full-src="/images/slc/1.jpg" data-viewable src="/images/previews/slc/1.webp?v=2" alt="Person at the Great Salt Lake at sunset" style="object-position: 50% 0%"
                   class="cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 2 -->
             <button class="group w-full" data-fullsrc="/images/slc/2.jpg" aria-label="Open nighttime city overlook">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="2308" height="2016" data-full-src="/images/slc/2.jpg" data-viewable src="/images/previews/slc/2.webp?v=2" alt="Nighttime view of Salt Lake City from an overlook"
+                <img width="2308" height="2016" data-full-src="/images/slc/2.jpg" data-viewable src="/images/previews/slc/2.webp?v=2" alt="Nighttime view of Salt Lake City from an overlook" style="object-position: 50% 10%"
                   class="cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 3 -->
             <button class="group w-full" data-fullsrc="/images/slc/3.jpg" aria-label="Open statue visit photo">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
                 <img width="1920" height="1501" data-full-src="/images/slc/3.jpg" data-viewable src="/images/previews/slc/3.webp?v=2" alt="Two visitors beside a statue inside a building"
@@ -1046,21 +882,16 @@
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
-            <!-- Photo 4 -->
             <button class="group w-full" data-fullsrc="/images/slc/4.jpg" aria-label="Open park selfie">
               <div class="aspect-square w-full overflow-hidden rounded-xl border shadow-sm">
-                <img width="1907" height="1544" data-full-src="/images/slc/4.jpg" data-viewable src="/images/previews/slc/4.webp?v=2" alt="Selfie in a grassy park with mountains in the background"
+                <img width="1907" height="1544" data-full-src="/images/slc/4.jpg" data-viewable src="/images/previews/slc/4.webp?v=2" alt="Selfie in a grassy park with mountains in the background" style="object-position: 50% 45%"
                   class="cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy" decoding="async" />
               </div>
             </button>
-
+          </div>
+        </article>
       </div>
-    </section>
-
-    </div>
-    </div>
     </section>
 
     <!-- CONTACT -->
@@ -1136,8 +967,40 @@
           }
         });
       }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-      document.querySelectorAll('#main > section:not(#home) h2, .family-story, .family-photo, .family-life, #education > .grid, .resume-preview, #projects > article, .adventure-album-cover, #contact > .rounded-2xl').forEach(element => revealObserver.observe(element));
+      document.querySelectorAll('#main > section:not(#home) h2, .family-story, .family-photo, .family-life, #education > .grid, .resume-preview, .media-card, #contact > .rounded-2xl').forEach(element => revealObserver.observe(element));
     }
+
+    document.querySelectorAll('.media-card').forEach(card => {
+      const cover = card.querySelector('.media-cover');
+      const coverImage = cover.querySelector('img');
+      const gallery = card.querySelector('.media-gallery');
+      const navigation = card.querySelector('.media-navigation');
+      const position = card.querySelector('.media-position');
+      const images = [coverImage, ...gallery.querySelectorAll('img')].map(image => ({
+        src: image.getAttribute('src'),
+        fullsrc: image.dataset.fullSrc,
+        alt: image.alt,
+        position: image.style.objectPosition,
+      }));
+      let currentImage = 0;
+      function showImage(index) {
+        currentImage = (index + images.length) % images.length;
+        const image = images[currentImage];
+        coverImage.src = image.src;
+        coverImage.dataset.fullSrc = image.fullsrc;
+        coverImage.alt = image.alt;
+        coverImage.style.objectPosition = image.position;
+        cover.dataset.fullsrc = image.fullsrc;
+        cover.setAttribute('aria-label', `Enlarge ${image.alt}`);
+        position.textContent = `${currentImage + 1} / ${images.length}`;
+      }
+
+      navigation.querySelector('.media-previous').addEventListener('click', () => showImage(currentImage - 1));
+      navigation.querySelector('.media-next').addEventListener('click', () => showImage(currentImage + 1));
+      showImage(0);
+      gallery.hidden = true;
+      navigation.hidden = false;
+    });
 
     const softwareViewport = document.getElementById('softwareViewport');
     const softwareTrack = softwareViewport.querySelector('.software-track');
@@ -1149,145 +1012,6 @@
     softwareCopy.setAttribute('aria-hidden', 'true');
     softwareTrack.appendChild(softwareCopy);
     softwareViewport.classList.add('is-animated');
-
-    const experienceTabs = [...document.querySelectorAll('#experience [role="tab"]')];
-    const experiencePanels = [...document.querySelectorAll('#experience [role="tabpanel"]')];
-    const experienceSection = document.getElementById('experience');
-    const experiencePlayback = document.getElementById('experience-playback');
-    const experienceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const experienceCompact = window.matchMedia('(max-width: 767px)');
-    let experienceIndex = experienceCompact.matches ?
-      experienceTabs.findIndex(tab => tab.id === 'experience-tab-data-science') : 0;
-    let experienceTimer;
-    let experiencePaused = experienceMotion.matches;
-    let experienceExplicitPlayback = false;
-    let experienceHovered = false;
-    let experienceVisible = false;
-
-    function scheduleExperienceAdvance() {
-      window.clearTimeout(experienceTimer);
-      const interactionPaused = !experienceExplicitPlayback &&
-        (experienceHovered || experienceSection.contains(document.activeElement));
-      if (experiencePaused || experienceCompact.matches || interactionPaused || !experienceVisible || document.hidden ||
-          !document.getElementById('lightbox').classList.contains('hidden')) return;
-      const transitionRemaining = Math.max(0, ...experiencePanels[experienceIndex].getAnimations().map(animation =>
-        animation.effect.getComputedTiming().endTime - (animation.currentTime ?? 0)
-      ));
-      experienceTimer = window.setTimeout(() => advanceExperience(1), 3500 + transitionRemaining);
-    }
-
-    function updateExperiencePlayback() {
-      const paused = experiencePaused || experienceCompact.matches;
-      experiencePlayback.hidden = experienceCompact.matches;
-      experiencePlayback.textContent = paused ? 'Start auto-play' : 'Pause auto-play';
-      experiencePlayback.setAttribute('aria-pressed', String(paused));
-      scheduleExperienceAdvance();
-    }
-
-    function selectExperienceTab(tab, moveFocus = false, direction) {
-      const nextIndex = experienceTabs.indexOf(tab);
-      const changed = nextIndex !== experienceIndex;
-      const previousIndex = experienceIndex;
-      const slideDirection = direction ?? (nextIndex > experienceIndex ? 1 : -1);
-      const jumping = direction === undefined && Math.abs(nextIndex - previousIndex) > 1;
-      experienceIndex = nextIndex;
-      experienceTabs.forEach(item => {
-        const selected = item === tab;
-        item.setAttribute('aria-selected', String(selected));
-        item.tabIndex = selected ? 0 : -1;
-      });
-      const panelOffset = (index, selectedIndex) => {
-        const count = experiencePanels.length;
-        return (index - selectedIndex + count + Math.floor(count / 2)) % count - Math.floor(count / 2);
-      };
-      const panelTransform = offset => `translateX(calc(${offset * 100}% + ${offset * 12}px))`;
-      experiencePanels.forEach((panel, index) => {
-        const currentTransform = getComputedStyle(panel).transform;
-        panel.getAnimations().forEach(animation => animation.cancel());
-        const selected = index === nextIndex;
-        const oldOffset = panelOffset(index, previousIndex);
-        const nextOffset = panelOffset(index, nextIndex);
-        panel.hidden = false;
-        panel.inert = !selected;
-        panel.setAttribute('aria-hidden', String(!selected));
-        panel.style.transform = panelTransform(nextOffset);
-        if (selected && changed) panel.scrollTop = 0;
-        if (jumping && index !== previousIndex && !selected) return;
-        if (changed && !experienceMotion.matches &&
-            (Math.abs(nextOffset - oldOffset) <= 1 || selected || index === previousIndex)) {
-          const from = selected && (jumping || Math.abs(oldOffset) > 1) ? panelTransform(slideDirection) : currentTransform;
-          const to = index === previousIndex && (jumping || Math.abs(nextOffset) > 1) ?
-            panelTransform(-slideDirection) : panelTransform(nextOffset);
-          panel.animate([
-            { transform: from },
-            { transform: to }
-          ], { duration: 2000, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' });
-        }
-      });
-      if (moveFocus) tab.focus();
-      scheduleExperienceAdvance();
-    }
-
-    function advanceExperience(direction, manual = false) {
-      if (manual) experienceExplicitPlayback = false;
-      const nextIndex = (experienceIndex + direction + experienceTabs.length) % experienceTabs.length;
-      selectExperienceTab(experienceTabs[nextIndex], false, direction);
-    }
-
-    experienceTabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => {
-        experienceExplicitPlayback = false;
-        selectExperienceTab(tab);
-      });
-      tab.addEventListener('keydown', event => {
-        let nextIndex;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % experienceTabs.length;
-        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + experienceTabs.length) % experienceTabs.length;
-        else if (event.key === 'Home') nextIndex = 0;
-        else if (event.key === 'End') nextIndex = experienceTabs.length - 1;
-        else return;
-
-        event.preventDefault();
-        experienceExplicitPlayback = false;
-        selectExperienceTab(experienceTabs[nextIndex], true);
-      });
-    });
-    if (experienceTabs.length) selectExperienceTab(experienceTabs[experienceIndex]);
-    document.getElementById('experience-previous').addEventListener('click', () => advanceExperience(-1, true));
-    document.getElementById('experience-next').addEventListener('click', () => advanceExperience(1, true));
-    experiencePlayback.addEventListener('click', () => {
-      experiencePaused = !experiencePaused;
-      experienceExplicitPlayback = !experiencePaused;
-      updateExperiencePlayback();
-    });
-    experienceSection.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch') return;
-      experienceHovered = true;
-      scheduleExperienceAdvance();
-    });
-    experienceSection.addEventListener('pointerleave', () => {
-      experienceHovered = false;
-      scheduleExperienceAdvance();
-    });
-    experienceSection.addEventListener('focusin', scheduleExperienceAdvance);
-    experienceSection.addEventListener('focusout', () => window.setTimeout(scheduleExperienceAdvance, 0));
-    document.addEventListener('visibilitychange', scheduleExperienceAdvance);
-    experienceCompact.addEventListener('change', () => {
-      selectExperienceTab(experienceTabs[experienceIndex]);
-      updateExperiencePlayback();
-    });
-    experienceMotion.addEventListener('change', () => {
-      if (experienceMotion.matches) {
-        experiencePaused = true;
-        selectExperienceTab(experienceTabs[experienceIndex]);
-        updateExperiencePlayback();
-      }
-    });
-    new IntersectionObserver(entries => {
-      experienceVisible = entries[0].isIntersecting;
-      scheduleExperienceAdvance();
-    }).observe(experienceSection);
-    updateExperiencePlayback();
 
     const menuToggle = document.getElementById('menuToggle');
     const mobileNav  = document.getElementById('mobileNav');
@@ -1335,7 +1059,6 @@
       lightboxImage.alt = alt;
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
-      scheduleExperienceAdvance();
       lightboxClose.focus();
       document.body.style.overflow = 'hidden';
     }
@@ -1345,7 +1068,6 @@
       lightboxImage.src = '';
       document.body.style.overflow = '';
       lightboxTrigger?.focus({ preventScroll: true });
-      scheduleExperienceAdvance();
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1372,31 +1094,6 @@
         closeLightbox();
       }
     });
-
-    const albumButtons = [...document.querySelectorAll('.adventure-album-cover')];
-    function selectAdventureAlbum(id) {
-      albumButtons.forEach(button => {
-        const open = button.getAttribute('aria-controls') === id;
-        button.setAttribute('aria-expanded', String(open));
-        button.querySelector('.adventure-album-action').textContent = open ? 'Close album' : 'View album';
-        document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
-      });
-    }
-    albumButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        selectAdventureAlbum(button.getAttribute('aria-expanded') === 'true' ? null : button.getAttribute('aria-controls'));
-      });
-    });
-    function openLinkedAdventureAlbum() {
-      const id = location.hash.slice(1);
-      if (albumButtons.some(button => button.getAttribute('aria-controls') === id)) {
-        selectAdventureAlbum(id);
-        document.getElementById(id).scrollIntoView();
-      }
-    }
-    selectAdventureAlbum(null);
-    openLinkedAdventureAlbum();
-    window.addEventListener('hashchange', openLinkedAdventureAlbum);
 
   </script>
 </body>

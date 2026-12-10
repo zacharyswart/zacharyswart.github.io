@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const code = html.slice(html.indexOf("    if ('IntersectionObserver' in window) {"),
-  html.indexOf('    const softwareViewport ='));
+  html.indexOf("    document.querySelectorAll('.media-card').forEach"));
 
 function setup({ reducedMotion = false, focused = false, supported = true } = {}) {
   const classes = new Set();

@@ -112,6 +112,12 @@
     .work-card-photo {position: relative; display: block; min-width: 0; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid #dcebe6; border-radius: 10px; background: #f4faf8; cursor: zoom-in;}
     .work-card-photo img[data-viewable] {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
     .work-card-photo:focus-visible {outline: 3px solid #0f766e; outline-offset: -3px;}
+    .work-card-highlights summary {display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; cursor: pointer; color: #0f766e; font-size: 0.875rem; font-weight: 600; list-style: none;}
+    .work-card-highlights summary::-webkit-details-marker {display: none;}
+    .work-card-highlights summary::after {width: 8px; height: 8px; margin: -4px 3px 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); content: "";}
+    .work-card-highlights[open] summary::after {margin-top: 4px; transform: rotate(225deg);}
+    .work-card-highlights summary:focus-visible {outline: 3px solid #0f766e; outline-offset: 3px; border-radius: 2px;}
+    .work-card-highlights[open] .work-more, .work-card-highlights:not([open]) .work-less {display: none;}
     .work-card-highlights li {line-height: 1.55;}
     @media (min-width: 768px) {
       .work-card-gallery {width: calc((100% - 24px) * 13 / 23); margin-bottom: 20px;}
@@ -126,10 +132,7 @@
       .work-card-heading {gap: 10px; margin-bottom: 16px; padding: 12px;}
       .work-card-heading h3 {font-size: 1.125rem;}
       .work-card-company {margin-top: 0; font-size: 0.875rem;}
-    }
-    @media (max-width: 767px) {
-      .work-card-gallery {display: flex; gap: 8px;}
-      .work-card-gallery > .work-card-photo {flex: 1; height: clamp(56px, 20vw, 96px); aspect-ratio: auto;}
+      .work-card-gallery {gap: 8px;}
     }
 
     /* Make all viewable images fill their containers and smoothly zoom on hover */
@@ -366,7 +369,8 @@
                 <li class="rounded-full bg-teal-100 px-2.5 py-1">ChatGPT</li>
               </ul>
             </div>
-            <div class="work-card-highlights">
+            <details class="work-card-highlights">
+              <summary><span class="work-more">More details</span><span class="work-less">Show less</span><span class="sr-only"> for Data Science Intern</span></summary>
               <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
               <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
                 <li>I built and maintained Power BI reports that helped internal teams and external providers make decisions across a multi-billion-dollar portfolio. I also used whiteboard sketches to work through ideas, which my supervisor appreciated.</li>
@@ -375,7 +379,7 @@
                 <li>I used Power BI parameters to bring our Area, Regional, and FM Group perspectives into one report, so people could switch views without opening separate reports.</li>
                 <li>I taught myself the basics of Databricks and used SQL to create and update tables for our semantic model.</li>
               </ul>
-            </div>
+            </details>
           </div>
         </article>
 
@@ -413,13 +417,14 @@
                   <li class="rounded-full bg-teal-100 px-2.5 py-1">Canvas</li>
                 </ul>
               </div>
-            <div class="work-card-highlights">
+            <details class="work-card-highlights">
+              <summary><span class="work-more">More details</span><span class="work-less">Show less</span><span class="sr-only"> for SQL Teaching Assistant</span></summary>
               <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
               <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
                 <li>I worked one-on-one with more than 30 students to help them understand SQL topics like joins, CTEs, window functions, and subqueries.</li>
                 <li>I rewrote four exams and 14 assignments to make the instructions easier for students to follow and the grading more consistent.</li>
               </ul>
-            </div>
+            </details>
           </div>
         </article>
 
@@ -456,14 +461,15 @@
                   <li class="rounded-full bg-teal-100 px-2.5 py-1">Excel</li>
                 </ul>
               </div>
-            <div class="work-card-highlights">
+            <details class="work-card-highlights">
+              <summary><span class="work-more">More details</span><span class="work-less">Show less</span><span class="sr-only"> for Success Mentor</span></summary>
               <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
               <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
                 <li>I helped students with their resumes, practiced interviews with them, and supported their job searches in more than 375 appointments. Those appointments received a 98% satisfaction rating.</li>
                 <li>I built a VBA tool that saved our team 45 minutes of manual review per report.</li>
                 <li>I used Qualtrics survey responses to build three Power BI dashboards so our Career Center could track student confidence and appointment outcomes.</li>
               </ul>
-            </div>
+            </details>
           </div>
         </article>
 
@@ -502,14 +508,15 @@
                   <li class="rounded-full bg-teal-100 px-2.5 py-1">UPS shipping software</li>
                 </ul>
               </div>
-            <div class="work-card-highlights">
+            <details class="work-card-highlights">
+              <summary><span class="work-more">More details</span><span class="work-less">Show less</span><span class="sr-only"> for Fabricator</span></summary>
               <h4 class="text-sm font-semibold uppercase tracking-wide text-gray-500">Highlights</h4>
               <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-700">
                 <li>I designed and built automation components for dairy equipment, and I still help with occasional projects.</li>
                 <li>I built control panels, programmed PLCs using DirectSOFT, and used Inkscape to create control-panel drawings.</li>
                 <li>I stocked inventory and managed shipping and handling, using FedEx and UPS shipping software to send orders.</li>
               </ul>
-            </div>
+            </details>
           </div>
         </article>
       </div>

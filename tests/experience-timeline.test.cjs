@@ -24,6 +24,7 @@ test('all jobs are visible in newest-first order without carousel state', () => 
     assert.match(content, /class="work-card-gallery"/);
     assert.match(content, /class="work-card-software"/);
     assert.match(content, /class="work-card-highlights"/);
+    assert.match(content, /<details class="work-card-highlights">\s*<summary>[\s\S]*?More details[\s\S]*?Show less[\s\S]*?<\/summary>[\s\S]*?<h4[^>]*>Highlights<\/h4>[\s\S]*?<li>/);
     assert.match(content, /<aside\b/);
     assert.equal((content.match(/class="work-card-photo"/g) || []).length, 2);
   }

@@ -2,6 +2,18 @@
 
 This is a static site hosted by GitHub Pages. Tailwind CSS is compiled before deployment; GitHub Pages serves the generated stylesheet and does not run the build.
 
+## Repository guide
+
+- `index.html` — the website's content, layout, and interactive behavior.
+- `images/` — original images and smaller web-ready previews, organized by section.
+- `assets/` — the generated stylesheet and downloadable résumés.
+- `src/` and `tailwind.config.js` — source and configuration for the stylesheet.
+- `scripts/` — utilities for preparing site assets.
+- `tests/` — checks for portfolio behavior.
+- `docs/` — supporting notes, including the résumé bullet bank.
+
+The repository is named `zacharyswart.github.io` so GitHub Pages can serve the site at the account's root address.
+
 ## Build CSS
 
 Install the locked development dependencies and build the stylesheet:

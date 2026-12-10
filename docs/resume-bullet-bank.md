@@ -1,4 +1,4 @@
-# Resume Bullet Bank
+# Resume bullet bank
 
 Potential resume bullets saved from the portfolio experience section. Refine and tailor these for each application.
 

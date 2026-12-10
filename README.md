@@ -15,7 +15,7 @@ Commit the generated `assets/tailwind.css` with site changes. Rerun the build af
 
 The stylesheet URL includes a version query; bump it when updating the generated styles so returning visitors receive the new button and layout styles.
 
-Work experience is displayed as a vertical timeline, newest first. Each job shows its logo, position, company, dates, and details; workplace photo thumbnails open in the image viewer.
+Work experience is displayed as stacked cards, newest first. Each job shows its logo, position, company, dates, and details; workplace photo thumbnails open in the image viewer.
 
 Projects appear as cards, two columns on wider screens and one column on narrow screens. Each title includes an Excel or Power BI logo. Arrows browse the screenshots, and clicking an image opens it in the image viewer. Without JavaScript, the full image gallery remains visible.
 

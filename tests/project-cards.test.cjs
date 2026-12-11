@@ -65,6 +65,7 @@ test('media card controls navigate images', () => {
   });
   const coverImage = image('1.webp', '1.jpg', 'First screenshot');
   const cover = {
+    ...control(),
     dataset: {},
     attributes: {},
     querySelector: () => coverImage,
@@ -97,5 +98,30 @@ test('media card controls navigate images', () => {
   assert.equal(coverImage.src, '1.webp');
   assert.equal(coverImage.style.objectPosition, '');
   previous.click();
+  assert.equal(coverImage.src, '2.webp');
+
+  const touch = (x, y, identifier = 1) => ({ clientX: x, clientY: y, identifier });
+  const start = (...touches) => cover.touchstart({ touches });
+  const end = (changedTouches, touches = []) => {
+    const event = { changedTouches, touches, cancelable: true, preventDefault() { this.prevented = true; } };
+    cover.touchend(event);
+    return event;
+  };
+  start(touch(200, 80));
+  assert.equal(end([touch(120, 85)]).prevented, true);
+  assert.equal(coverImage.src, '1.webp');
+  start(touch(120, 80));
+  assert.equal(end([touch(200, 85)]).prevented, true);
+  assert.equal(coverImage.src, '2.webp');
+  start(touch(120, 80));
+  assert.equal(end([touch(130, 85)]).prevented, undefined);
+  start(touch(120, 80));
+  assert.equal(end([touch(170, 170)]).prevented, undefined);
+  start(touch(120, 80));
+  cover.touchmove({ touches: [touch(140, 80), touch(200, 80, 2)] });
+  assert.equal(end([touch(220, 80)]).prevented, undefined);
+  start(touch(120, 80));
+  cover.touchcancel();
+  assert.equal(end([touch(220, 80)]).prevented, undefined);
   assert.equal(coverImage.src, '2.webp');
 });

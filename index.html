@@ -90,10 +90,13 @@
     .software-list {flex: none; gap: 12px; padding-right: 12px;}
     .software-item {display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 120px; min-height: 100px; padding: 12px; background: white; border: 1px solid #dcebe6; border-radius: 12px; color: #374151; font-size: 12px; font-weight: 500; text-align: center;}
     .software-item img {width: 40px; height: 40px; object-fit: contain;}
-    .software-viewport.is-animated {overflow: hidden;}
+    .software-viewport.is-animated {overflow: hidden; touch-action: pan-y pinch-zoom;}
     .software-viewport.is-animated .software-track {--software-duration: 70s; animation: software-scroll var(--software-duration) linear infinite; animation-delay: calc(-1 * var(--software-duration) * var(--software-start-fraction, 0));}
-    .software-viewport.is-animated:hover .software-track,
-    .software-viewport.is-animated:focus-within .software-track {animation-play-state: paused;}
+    .software-viewport.is-animated:focus-visible .software-track,
+    .software-viewport.is-animated.is-dragging .software-track {animation-play-state: paused;}
+    @media (hover: hover) {
+      .software-viewport.is-animated:hover .software-track {animation-play-state: paused;}
+    }
     @keyframes software-scroll {to {transform: translateX(-50%);}}
     .experience-timeline {display: grid; gap: 24px;}
     .work-detail {min-width: 0;}
@@ -161,7 +164,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
-      .software-viewport.is-animated {overflow-x: auto;}
+      .software-viewport.is-animated {overflow-x: auto; touch-action: auto;}
       .software-copy {display: none;}
     }
   </style>
@@ -555,7 +558,7 @@
     <section id="skills" aria-label="Software I work with">
       <div class="mx-auto max-w-6xl gutter py-10">
         <h2 class="mb-6 font-bold">Software I Work With</h2>
-        <div id="softwareViewport" class="software-viewport" tabindex="0" aria-label="Software icons. Focus or hover to pause scrolling.">
+        <div id="softwareViewport" class="software-viewport" tabindex="0" aria-label="Software icons. Swipe to scroll. Focus with keyboard or hover to pause scrolling.">
           <div class="software-track">
             <ul class="software-list">
               <li class="software-item"><img src="/images/logos/databricks.svg" alt="" />Databricks</li>
@@ -1002,6 +1005,33 @@
 
       navigation.querySelector('.media-previous').addEventListener('click', () => showImage(currentImage - 1));
       navigation.querySelector('.media-next').addEventListener('click', () => showImage(currentImage + 1));
+
+      let touchStart = null;
+      cover.addEventListener('touchstart', event => {
+        touchStart = event.touches.length === 1
+          ? { id: event.touches[0].identifier, x: event.touches[0].clientX, y: event.touches[0].clientY }
+          : null;
+      }, { passive: true });
+      cover.addEventListener('touchmove', event => {
+        if (event.touches.length !== 1) touchStart = null;
+      }, { passive: true });
+      cover.addEventListener('touchcancel', () => { touchStart = null; });
+      cover.addEventListener('touchend', event => {
+        if (!touchStart || event.touches.length) {
+          touchStart = null;
+          return;
+        }
+        const touch = Array.from(event.changedTouches).find(item => item.identifier === touchStart.id);
+        if (touch) {
+          const dx = touch.clientX - touchStart.x;
+          const dy = touch.clientY - touchStart.y;
+          if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (event.cancelable) event.preventDefault();
+            showImage(currentImage + (dx < 0 ? 1 : -1));
+          }
+        }
+        touchStart = null;
+      }, { passive: false });
       showImage(0);
       gallery.hidden = true;
       navigation.hidden = false;
@@ -1017,6 +1047,51 @@
     softwareCopy.setAttribute('aria-hidden', 'true');
     softwareTrack.appendChild(softwareCopy);
     softwareViewport.classList.add('is-animated');
+
+    const softwareMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let softwareTouch = null;
+    function endSoftwareTouch() {
+      softwareTouch = null;
+      softwareViewport.classList.remove('is-dragging');
+    }
+    softwareViewport.addEventListener('touchstart', event => {
+      endSoftwareTouch();
+      if (softwareMotion.matches || event.touches.length !== 1 || !softwareTrack.getAnimations) return;
+      const animation = softwareTrack.getAnimations().find(item => item.animationName === 'software-scroll');
+      const duration = animation?.effect?.getTiming().duration;
+      const width = softwareList.getBoundingClientRect().width;
+      if (!animation || typeof animation.currentTime !== 'number' || typeof duration !== 'number' || !duration || !width) return;
+      const touch = event.touches[0];
+      softwareViewport.classList.add('is-dragging');
+      softwareTouch = { id: touch.identifier, x: touch.clientX, y: touch.clientY, animation, time: animation.currentTime, duration, width, dragging: false };
+    }, { passive: true });
+    softwareViewport.addEventListener('touchmove', event => {
+      if (!softwareTouch) return;
+      if (event.touches.length !== 1) {
+        endSoftwareTouch();
+        return;
+      }
+      const touch = event.touches[0];
+      if (touch.identifier !== softwareTouch.id) {
+        endSoftwareTouch();
+        return;
+      }
+      const dx = touch.clientX - softwareTouch.x;
+      const dy = touch.clientY - softwareTouch.y;
+      if (!softwareTouch.dragging) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+        if (Math.abs(dy) >= Math.abs(dx)) {
+          endSoftwareTouch();
+          return;
+        }
+        softwareTouch.dragging = true;
+      }
+      if (event.cancelable) event.preventDefault();
+      const { animation, time, duration, width } = softwareTouch;
+      animation.currentTime = ((time - dx * duration / width) % duration + duration) % duration;
+    }, { passive: false });
+    softwareViewport.addEventListener('touchend', endSoftwareTouch);
+    softwareViewport.addEventListener('touchcancel', endSoftwareTouch);
 
     const menuToggle = document.getElementById('menuToggle');
     const mobileNav  = document.getElementById('mobileNav');

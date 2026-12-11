@@ -29,9 +29,11 @@ The stylesheet URL includes a version query; bump it when updating the generated
 
 Work experience is displayed as stacked cards, newest first. Each job shows its logo, position, company, dates, and a “More details” disclosure for highlights; workplace photo thumbnails open in the image viewer.
 
-Projects appear as cards, two columns on wider screens and one column on narrow screens. Each title includes an Excel or Power BI logo. Arrows browse the screenshots, and clicking an image opens it in the image viewer. Without JavaScript, the full image gallery remains visible.
+Projects appear as cards, two columns on wider screens and one column on narrow screens. Each title includes an Excel or Power BI logo. Arrows or a horizontal swipe browse the screenshots, and tapping or clicking an image opens it in the image viewer. Without JavaScript, the full image gallery remains visible.
 
-Life & Adventures uses the same photo navigation, with three cards on wider screens and one column on mobile. Photos fill a consistent frame, with individual `object-position` values where needed to keep faces visible. Location links still lead directly to their cards.
+Life & Adventures uses the same arrow and swipe navigation, with three cards on wider screens and one column on mobile. Photos fill a consistent frame, with individual `object-position` values where needed to keep faces visible. Location links still lead directly to their cards.
+
+The software strip scrolls automatically and can be swiped in either direction; it resumes from the chosen position when released. With reduced motion enabled, it stays still and supports manual scrolling.
 
 On wider screens, the resume's PDF and DOCX download buttons overlay the preview's top-right corner. They use the same rounded styling and download icon as the hero button, with 44px minimum touch targets. The overlay is hidden on mobile; clicking the preview still opens the sharp original image.
 

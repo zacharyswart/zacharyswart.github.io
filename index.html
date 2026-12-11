@@ -3,6 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script>
+    (() => {
+      const navigation = performance.getEntriesByType?.('navigation')[0];
+      const isReload = navigation ? navigation.type === 'reload' : performance.navigation?.type === 1;
+      if (!isReload) return;
+
+      const previousRestoration = history.scrollRestoration;
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      window.addEventListener('pageshow', () => {
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          if ('scrollRestoration' in history) history.scrollRestoration = previousRestoration;
+        });
+      }, { once: true });
+    })();
+  </script>
   <title>Zachary Swart | Data Analytics Portfolio</title>
   <meta name="description" content="Zachary Swart's portfolio featuring Excel and Power BI dashboards, data analytics projects, and professional experience." />
   <link rel="canonical" href="https://zacharyswart.github.io/" />
@@ -34,22 +51,26 @@
     #main > section.gutter {padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(24px, 4vw, 48px); scroll-margin-top: 16px;}
     #main > section.gutter > .mb-8, #skills h2 {margin-bottom: clamp(32px, 3vw, 40px);}
     #main > section.gutter h2, #skills h2 {font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2;}
-    #home .hero-intro h1 {animation: hero-intro 600ms cubic-bezier(.16, 1, .3, 1);}
-    #home .hero-intro > p {animation: hero-intro 750ms cubic-bezier(.16, 1, .3, 1);}
-    #home .hero-intro > div {animation: hero-intro 900ms cubic-bezier(.16, 1, .3, 1);}
-    #home .hero-portrait {animation: image-arrival 850ms cubic-bezier(.16, 1, .3, 1);}
+    #home .hero-intro h1 {animation: hero-intro 1400ms cubic-bezier(.22, .61, .36, 1);}
+    #home .hero-intro > p {animation: hero-intro 1650ms cubic-bezier(.22, .61, .36, 1);}
+    #home .hero-intro > div {animation: hero-intro 1900ms cubic-bezier(.22, .61, .36, 1);}
+    #home .hero-portrait {animation: portrait-arrival 1650ms cubic-bezier(.22, .61, .36, 1);}
     @keyframes hero-intro {
-      from {opacity: 0.85; transform: translateY(12px);}
+      from {opacity: 0.55; transform: translateY(24px);}
       to {opacity: 1; transform: translateY(0);}
     }
-    .scroll-reveal {animation: scroll-reveal 650ms cubic-bezier(.16, 1, .3, 1);}
-    .family-photo.scroll-reveal, .education-photo.scroll-reveal, .resume-preview.scroll-reveal {animation: image-arrival 750ms cubic-bezier(.16, 1, .3, 1);}
+    @keyframes portrait-arrival {
+      from {opacity: 0.6; transform: scale(0.94);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    .scroll-reveal {animation: scroll-reveal 1450ms cubic-bezier(.22, .61, .36, 1);}
+    .family-photo.scroll-reveal, .education-photo.scroll-reveal, .resume-preview.scroll-reveal {animation: image-arrival 1500ms cubic-bezier(.22, .61, .36, 1);}
     @keyframes scroll-reveal {
-      from {opacity: 0.85; transform: translateY(12px);}
+      from {opacity: 0.55; transform: translateY(24px);}
       to {opacity: 1; transform: translateY(0);}
     }
     @keyframes image-arrival {
-      from {opacity: 0.9; clip-path: inset(0 8% 0 0 round 1rem);}
+      from {opacity: 0.7; clip-path: inset(0 20% 0 0 round 1rem);}
       to {opacity: 1; clip-path: inset(0 round 1rem);}
     }
     .project-grid {display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start;}
@@ -987,7 +1008,7 @@
             entry.target.classList.add('scroll-reveal');
           }
         });
-      }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+      }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
       document.querySelectorAll('#main > section:not(#home) h2, .family-story, .family-photo, .family-life, .education-path, .education-photo, .education-details, .work-detail, .resume-preview, .media-card, #contact > .rounded-2xl').forEach(element => revealObserver.observe(element));
     }
 

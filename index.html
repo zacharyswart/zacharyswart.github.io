@@ -34,10 +34,23 @@
     #main > section.gutter {padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(24px, 4vw, 48px); scroll-margin-top: 16px;}
     #main > section.gutter > .mb-8, #skills h2 {margin-bottom: clamp(32px, 3vw, 40px);}
     #main > section.gutter h2, #skills h2 {font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2;}
-    .scroll-reveal {animation: scroll-reveal 500ms ease-out;}
-    @keyframes scroll-reveal {
-      from {opacity: 0.8; transform: translateY(8px);}
+    #home .hero-intro h1 {animation: hero-intro 600ms cubic-bezier(.16, 1, .3, 1);}
+    #home .hero-intro > p {animation: hero-intro 750ms cubic-bezier(.16, 1, .3, 1);}
+    #home .hero-intro > div {animation: hero-intro 900ms cubic-bezier(.16, 1, .3, 1);}
+    #home .hero-portrait {animation: image-arrival 850ms cubic-bezier(.16, 1, .3, 1);}
+    @keyframes hero-intro {
+      from {opacity: 0.85; transform: translateY(12px);}
       to {opacity: 1; transform: translateY(0);}
+    }
+    .scroll-reveal {animation: scroll-reveal 650ms cubic-bezier(.16, 1, .3, 1);}
+    .family-photo.scroll-reveal, .education-photo.scroll-reveal, .resume-preview.scroll-reveal {animation: image-arrival 750ms cubic-bezier(.16, 1, .3, 1);}
+    @keyframes scroll-reveal {
+      from {opacity: 0.85; transform: translateY(12px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes image-arrival {
+      from {opacity: 0.9; clip-path: inset(0 8% 0 0 round 1rem);}
+      to {opacity: 1; clip-path: inset(0 round 1rem);}
     }
     .project-grid {display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start;}
     .media-card {min-width: 0; overflow: hidden; border: 1px solid #dcebe6; border-radius: 16px; background: white; box-shadow: 0 1px 2px #0000000d;}
@@ -219,7 +232,7 @@
 
     <div class="mx-auto max-w-6xl gutter">
         <div class="flex flex-col-reverse items-center gap-10 py-12 sm:py-16 md:flex-row md:gap-16">
-        <div class="w-full md:w-3/5">
+        <div class="hero-intro w-full md:w-3/5">
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Hi, I’m Zachary!</h1>
             <p class="mt-4 text-lg leading-relaxed text-white/80">
             Welcome to my website! Here you can explore my experience, projects, and things that matter to me.
@@ -243,7 +256,7 @@
         </div>
 
         <div class="w-full md:w-2/5">
-            <div class="mx-auto aspect-square max-w-xs overflow-hidden rounded-2xl border border-white/20 shadow-lg shadow-black/20">
+            <div class="hero-portrait mx-auto aspect-square max-w-xs overflow-hidden rounded-2xl border border-white/20 shadow-lg shadow-black/20">
             <img data-full-src="/images/profile.jpg" data-viewable src="/images/previews/profile.webp?v=2" alt="Portrait of Zachary Swart" class="cursor-zoom-in" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" />
             </div>
         </div>
@@ -975,7 +988,7 @@
           }
         });
       }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-      document.querySelectorAll('#main > section:not(#home) h2, .family-story, .family-photo, .family-life, #education > .grid, .resume-preview, .media-card, #contact > .rounded-2xl').forEach(element => revealObserver.observe(element));
+      document.querySelectorAll('#main > section:not(#home) h2, .family-story, .family-photo, .family-life, .education-path, .education-photo, .education-details, .work-detail, .resume-preview, .media-card, #contact > .rounded-2xl').forEach(element => revealObserver.observe(element));
     }
 
     document.querySelectorAll('.media-card').forEach(card => {

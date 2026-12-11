@@ -15,8 +15,9 @@ function setup({ reducedMotion = false, focused = false, supported = true } = {}
     contains: () => focused,
   };
   let observer;
+  let selector;
   const window = { matchMedia: () => ({ matches: reducedMotion }) };
-  const document = { activeElement: {}, querySelectorAll: () => [target] };
+  const document = { activeElement: {}, querySelectorAll: value => { selector = value; return [target]; } };
   class IntersectionObserver {
     constructor(callback) { this.callback = callback; this.unobserved = []; observer = this; }
     observe(element) { this.observed = element; }
@@ -24,11 +25,13 @@ function setup({ reducedMotion = false, focused = false, supported = true } = {}
   }
   if (supported) window.IntersectionObserver = IntersectionObserver;
   vm.runInNewContext(code, { window, document, IntersectionObserver });
-  return { target, classes, observer };
+  return { target, classes, observer, selector };
 }
 
 test('reveals only when entering the viewport and stops observing', () => {
-  const { target, classes, observer } = setup();
+  const { target, classes, observer, selector } = setup();
+  assert.ok(selector.includes('.education-photo'));
+  assert.ok(selector.includes('.work-detail'));
   assert.equal(observer.observed, target);
   observer.callback([{ target, isIntersecting: false }]);
   assert.equal(classes.size, 0);

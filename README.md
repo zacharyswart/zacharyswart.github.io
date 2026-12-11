@@ -37,7 +37,7 @@ The software strip scrolls automatically and can be swiped in either direction; 
 
 On wider screens, the resume's PDF and DOCX download buttons overlay the preview's top-right corner. They use the same rounded styling and download icon as the hero button, with 44px minimum touch targets. The overlay is hidden on mobile; clicking the preview still opens the sharp original image.
 
-Section headings and selected content gently reveal once as they enter the viewport. Content remains visible without JavaScript or IntersectionObserver, and reduced-motion preferences disable the animation.
+The introduction and portrait animate on arrival; section headings, photos, and selected content gently reveal once as they enter the viewport. Content remains visible without JavaScript or IntersectionObserver, and reduced-motion preferences disable the animation.
 
 ## Image previews
 
